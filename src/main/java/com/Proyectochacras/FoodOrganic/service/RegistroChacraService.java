@@ -2,6 +2,7 @@ package com.Proyectochacras.FoodOrganic.service;
 
 import com.Proyectochacras.FoodOrganic.models.*;
 import com.Proyectochacras.FoodOrganic.repositories.*;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,36 +20,74 @@ public class RegistroChacraService {
     private ChacraRepository chacraRepository;
 
     @Transactional
-    public Chacra registrarChacraYProductor(Long usuarioId, String nombreChacra, String ubicacion, String telefono, String descripcionChacra) {
-        // 1. Validar la existencia del usuario
-        Usuario usuario = usuarioRepository.findById(usuarioId)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado en la base de datos"));
+    public Chacra registrarChacraYProductor(
+            Long usuarioId,
+            String nombreChacra,
+            String ubicacion,
+            String telefono,
+            String descripcionChacra) {
 
-        // 2. Si el usuario no tiene perfil de productor, lo creamos
+        // 1. Buscar al usuario
+        Usuario usuario = usuarioRepository.findById(usuarioId)
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Usuario no encontrado en la base de datos"
+                        )
+                );
+
+        // 2. El usuario debe tener una Persona asociada
+        Persona persona = usuario.getPersona();
+
+        if (persona == null) {
+            throw new RuntimeException(
+                    "El usuario no tiene datos personales asociados"
+            );
+        }
+
+        // 3. El teléfono pertenece a Persona
+        persona.setTelefono(telefono);
+
+        // No hace falta guardar Persona por separado:
+        // está administrada por JPA dentro de esta transacción.
+
+        // 4. Verificar si ya existe perfil Productor
         Productor productor = usuario.getProductor();
+
         if (productor == null) {
+
             productor = new Productor();
-            productor.setNombreCompleto(usuario.getNombreUsuario());
-            productor.setTelefono(telefono);
+
+            // Datos propios del perfil productivo
             productor.setDireccion(ubicacion);
-            productor.setDescripcion("Perfil comercial de: " + usuario.getNombreUsuario());
+
+            productor.setDescripcion(
+                    "Perfil comercial de: "
+                            + persona.getNombreCompleto()
+            );
+
+            // Relación Productor <-> Usuario
             productor.setUsuario(usuario);
 
-            // Guardamos el productor en la base de datos
             productor = productorRepository.save(productor);
 
-            // Vinculamos y promovemos el Rol a PRODUCTOR
+            // El usuario pasa a ser PRODUCTOR
             usuario.setProductor(productor);
             usuario.setRole(Rol.PRODUCTOR);
+
             usuarioRepository.save(usuario);
         }
 
-        // 3. Crear y asociar la Chacra al Productor
+        // 5. Crear la chacra
         Chacra nuevaChacra = new Chacra();
+
         nuevaChacra.setNombre(nombreChacra);
         nuevaChacra.setUbicacion(ubicacion);
         nuevaChacra.setDescripcion(descripcionChacra);
-        nuevaChacra.setEstadoChacra(EstadoChacra.PENDIENTE);
+
+        nuevaChacra.setEstadoChacra(
+                EstadoChacra.PENDIENTE
+        );
+
         nuevaChacra.setProductor(productor);
 
         return chacraRepository.save(nuevaChacra);

@@ -62,8 +62,80 @@
         </section>
 
         <hr class="divider">
+        <!-- EVENTO / FERIA -->
+        <section class="evento-section" th:if="${evento != null}">
 
+            <h3>Inscripción a la Feria</h3>
+
+            <p>
+                <strong>Fecha:</strong>
+                <span th:text="${#temporals.format(evento.fechaInicio, 'dd/MM/yyyy HH:mm')}">
+            Fecha
+        </span>s
+            </p>
+
+            <p>
+                <strong>Ubicación:</strong>
+                <span th:text="${evento.ubicacion}">
+            Ubicación
+        </span>
+            </p>
+
+            <p th:if="${evento.cupoMaximo != null}">
+                <strong>Cupo máximo:</strong>
+                <span th:text="${evento.cupoMaximo}">
+            0
+        </span>
+            </p>
+
+            <p th:if="${evento.fechaLimiteInscripcion != null}">
+                <strong>Inscripciones hasta:</strong>
+                <span th:text="${#temporals.format(
+                evento.fechaLimiteInscripcion,
+                'dd/MM/yyyy HH:mm'
+        )}">
+            Fecha límite
+        </span>
+            </p>
+
+            <!-- PRODUCTOR -->
+            <div th:if="${usuario != null && usuario.role.name() == 'PRODUCTOR'}">
+
+                <form th:action="@{/eventos/inscribirse/{blogId}(blogId=${blog.id})}"
+                      method="post">
+
+                    <button type="submit" class="btn-inscripcion">
+                        Inscribirme a la Feria
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- USUARIO NORMAL -->
+            <div th:if="${usuario != null && usuario.role.name() == 'USUARIO'}">
+
+                <p>
+                    Para inscribirte primero tenés que registrar una chacra.
+                </p>
+
+            </div>
+
+            <!-- SIN SESIÓN -->
+            <div th:if="${usuario == null}">
+
+                <p>
+                    <a th:href="@{/login}">Iniciá sesión</a>
+                    para participar.
+                </p>
+
+            </div>
+
+        </section>
+
+        <hr class="divider">
         <section class="comments-section">
+
             <h3>Comunidad (<span th:text="${comentarios.size()}">0</span> comentarios)</h3>
 
             <div th:if="${comentarios.isEmpty()}" class="no-comments">

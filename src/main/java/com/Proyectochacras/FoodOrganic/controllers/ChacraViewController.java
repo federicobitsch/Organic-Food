@@ -20,17 +20,30 @@ public class ChacraViewController {
     @Autowired
     private UsuarioService usuarioService;
 
-
     @GetMapping("/chacra/{id}")
-    public String verDetalles(@PathVariable Long id, Model model){
+    public String verDetalles(
+            @PathVariable Long id,
+            Model model,
+            @AuthenticationPrincipal UserDetails userDetails) {
+
         Chacra chacra = chacraService.obtenerPorId(id);
-        if(chacra == null){
+
+        if (chacra == null) {
             return "redirect:/publicaciones?error=notfound";
         }
 
-        model.addAttribute("chacra",chacra);
+        model.addAttribute("chacra", chacra);
+
+        if (userDetails != null) {
+            model.addAttribute(
+                    "usuario",
+                    usuarioService.buscarPorEmail(userDetails.getUsername())
+            );
+        }
+
         return "chacra-detalle";
     }
+
     // Mantenemos la URL /publicaciones para no romper tus links del HTML
     @GetMapping("/publicaciones")
     public String publicacionesUsuario(Model model, @AuthenticationPrincipal UserDetails userDetails) {

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Nueva Feria | Organic Food</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/styles.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/nuevo.css}">
+
+    <link rel="shortcut icon"
+          th:href="@{/imagenes/logo-website.png}"
+          type="image/x-icon">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="nav-container">
+
+    <div class="nav-links">
+
+        <a th:href="@{/index}">
+            Inicio
+        </a>
+
+        <a th:href="@{/admin/dashboard}"
+           class="admin-link">
+            Panel Admin
+        </a>
+
+        <a th:href="@{/blog}">
+            Blog
+        </a>
+
+        <a th:href="@{/publicaciones}">
+            Publicaciones
+        </a>
+
+        <form th:action="@{/logout}"
+              method="post"
+              style="display:inline;">
+
+            <button type="submit"
+                    class="btn-logout-nav">
+                Cerrar Sesión
+            </button>
+
+        </form>
+
+    </div>
+
+</nav>
+
+
+<main class="evento-admin-page">
+
+    <!-- ENCABEZADO -->
+
+    <header class="evento-header">
+
+        <h1>Nueva Feria o Evento</h1>
+
+        <p>
+            Creá una feria y vinculala con una publicación existente
+            del Blog. Los productores podrán solicitar su inscripción
+            desde esa publicación.
+        </p>
+
+    </header>
+
+
+    <!-- MENSAJES -->
+
+    <div th:if="${error != null}"
+         class="alert-error"
+         th:text="${error}">
+        Error
+    </div>
+
+    <div th:if="${mensaje != null}"
+         class="alert-success"
+         th:text="${mensaje}">
+        Operación realizada correctamente
+    </div>
+
+
+    <section class="evento-card">
+
+        <div class="evento-info">
+
+            <strong>¿Cómo funciona?</strong>
+
+            <br>
+
+            Seleccioná una publicación del Blog y completá los datos
+            de la feria. Al guardarla, esa publicación mostrará
+            automáticamente la opción de inscripción para los
+            usuarios con rol PRODUCTOR.
+
+        </div>
+
+
+        <form th:action="@{/admin/eventos/crear}"
+              method="post">
+
+
+            <!-- PUBLICACIÓN -->
+
+            <section class="form-section">
+
+                <h2 class="form-section-title">
+                    1. Publicación asociada
+                </h2>
+
+
+                <div class="form-group">
+
+                    <label for="blogId">
+                        Publicación del Blog *
+                    </label>
+
+                    <select id="blogId"
+                            name="blogId"
+                            class="form-control"
+                            required>
+
+                        <option value="">
+                            -- Seleccionar una publicación --
+                        </option>
+
+                        <option th:each="blog : ${blogs}"
+                                th:value="${blog.id}"
+                                th:text="${blog.titulo}">
+                        </option>
+
+                    </select>
+
+                    <span class="form-help">
+                        La feria aparecerá dentro del detalle de esta publicación.
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- FECHAS -->
+
+            <section class="form-section">
+
+                <h2 class="form-section-title">
+                    2. Fecha y período de inscripción
+                </h2>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="fechaInicio">
+                            Fecha de inicio *
+                        </label>
+
+                        <input type="datetime-local"
+                               id="fechaInicio"
+                               name="fechaInicio"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="fechaFin">
+                            Fecha de finalización
+                        </label>
+
+                        <input type="datetime-local"
+                               id="fechaFin"
+                               name="fechaFin"
+                               class="form-control">
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="fechaLimiteInscripcion">
+                        Cierre de inscripciones *
+                    </label>
+
+                    <input type="datetime-local"
+                           id="fechaLimiteInscripcion"
+                           name="fechaLimiteInscripcion"
+                           class="form-control"
+                           required>
+
+                    <span class="form-help">
+                        Después de esta fecha los productores no podrán inscribirse.
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- LUGAR Y CUPO -->
+
+            <section class="form-section">
+
+                <h2 class="form-section-title">
+                    3. Organización de la feria
+                </h2>
+
+
+                <div class="form-group">
+
+                    <label for="ubicacion">
+                        Ubicación *
+                    </label>
+
+                    <input type="text"
+                           id="ubicacion"
+                           name="ubicacion"
+                           class="form-control"
+                           maxlength="255"
+                           placeholder="Ej: Gimnasio Municipal, Río Grande"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="cupoMaximo">
+                        Cupo máximo de productores *
+                    </label>
+
+                    <input type="number"
+                           id="cupoMaximo"
+                           name="cupoMaximo"
+                           class="form-control"
+                           min="1"
+                           placeholder="Ej: 30"
+                           required>
+
+                    <span class="form-help">
+                        Define cuántos productores podrán participar.
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- BOTONES -->
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="btn-guardar-evento">
+
+                    Crear Feria
+
+                </button>
+
+
+                <a th:href="@{/admin/dashboard}"
+                   class="btn-cancelar-evento">
+
+                    Cancelar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+
+<footer class="main-footer">
+
+    <div class="footer-content">
+
+        <p>
+            &copy; 2026
+            <strong>Organic Food</strong>.
+            Todos los derechos reservados
+        </p>
+
+        <p>
+            Desarrollado por
+            <strong>Federico Bitsch</strong>
+            | DARKOR TECH Solutions
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

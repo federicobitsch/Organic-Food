@@ -1,0 +1,220 @@
+        .evento-admin-page {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .evento-header {
+            margin-bottom: 25px;
+        }
+
+        .evento-header h1 {
+            background: none;
+            color: var(--verde-oscuro);
+            text-align: left;
+            padding: 0;
+            margin: 0 0 8px;
+            font-size: 2rem;
+        }
+
+        .evento-header p {
+            margin: 0;
+            color: #66736b;
+            line-height: 1.6;
+        }
+
+        .evento-card {
+            background-color: var(--blanco);
+            border: 1px solid #dce8df;
+            border-radius: 16px;
+            padding: 32px;
+
+            box-shadow:
+                0 10px 30px rgba(27, 67, 50, 0.08);
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section-title {
+            color: var(--verde-oscuro);
+            font-size: 1.15rem;
+            margin: 0 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5ece7;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+
+            color: #34463b;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .form-help {
+            display: block;
+            color: #748078;
+            font-size: 0.82rem;
+            margin-top: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            box-sizing: border-box;
+
+            padding: 12px 13px;
+
+            border: 1px solid #cad8ce;
+            border-radius: 8px;
+
+            background-color: white;
+
+            font-family: Arial, sans-serif;
+            font-size: 0.95rem;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+
+            border-color: var(--verde-principal);
+
+            box-shadow:
+                0 0 0 3px rgba(46, 139, 87, 0.12);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .evento-info {
+            background-color: var(--verde-claro);
+
+            border-left: 4px solid var(--verde-principal);
+
+            padding: 16px 18px;
+
+            border-radius: 0 8px 8px 0;
+
+            margin-bottom: 25px;
+
+            color: #425248;
+
+            line-height: 1.6;
+        }
+
+        .alert-error {
+            background-color: #ffebee;
+            color: #b71c1c;
+
+            border: 1px solid #ffcdd2;
+
+            border-radius: 8px;
+
+            padding: 13px 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background-color: #e8f5e9;
+            color: #1b5e20;
+
+            border: 1px solid #c8e6c9;
+
+            border-radius: 8px;
+
+            padding: 13px 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #e5ece7;
+        }
+
+        .btn-guardar-evento {
+            margin: 0;
+
+            padding: 12px 22px;
+
+            background-color: var(--verde-principal);
+
+            border: none;
+            border-radius: 8px;
+
+            color: white;
+
+            font-size: 0.95rem;
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .btn-guardar-evento:hover {
+            background-color: var(--verde-oscuro);
+        }
+
+        .btn-cancelar-evento {
+            display: inline-block;
+
+            padding: 12px 22px;
+
+            color: #46534b;
+            background-color: #eeeeee;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-cancelar-evento:hover {
+            background-color: #dddddd;
+        }
+
+        @media (max-width: 700px) {
+
+            .evento-admin-page {
+                margin: 25px auto;
+            }
+
+            .evento-card {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-guardar-evento,
+            .btn-cancelar-evento {
+                width: 100%;
+                box-sizing: border-box;
+                text-align: center;
+            }
+        }

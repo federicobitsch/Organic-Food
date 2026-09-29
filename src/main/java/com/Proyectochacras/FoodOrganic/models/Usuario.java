@@ -25,6 +25,11 @@ public class Usuario {
     @Column(nullable = false)
     private Rol role = Rol.USUARIO;
 
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "persona_id", unique = true)
+    private Persona persona;
+
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JoinColumn(name = "productor_id", referencedColumnName = "id")
     private Productor productor;
@@ -37,6 +42,11 @@ public class Usuario {
     @Column(columnDefinition = "LONGTEXT")
     private String fotoPerfil;
 
+
+    @Column(nullable = false)
+    private Boolean activo = true;
+
+
     @PrePersist
     public void asignarFechaRegistro() {
         this.fechaRegistro = LocalDate.now();
@@ -47,6 +57,12 @@ public class Usuario {
     // GETTERS Y SETTERS
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+    public Boolean getActivo(){
+        return activo;
+    }
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
+    }
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
     public String getPassword() { return password; }
@@ -63,4 +79,12 @@ public class Usuario {
     public void setFechaRegistro(LocalDate fechaRegistro) { this.fechaRegistro = fechaRegistro; }
     public String getFotoPerfil() { return fotoPerfil; }
     public void setFotoPerfil(String fotoPerfil) { this.fotoPerfil = fotoPerfil; }
+
+    public Persona getPersona() {
+        return persona;
+    }
+
+    public void setPersona(Persona persona) {
+        this.persona = persona;
+    }
 }

@@ -21,28 +21,58 @@ public class ChacraService {
 
     @Transactional
     public void crearChacraUsuario(String email, Chacra chacra) throws Exception {
+
+        // 1. Buscamos al usuario autenticado
         Usuario usuario = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new Exception("Usuario no encontrado"));
 
+        // 2. Verificamos si ya tiene perfil de productor
         Productor productor = usuario.getProductor();
 
+        // 3. Si todavía no es productor, creamos su perfil
         if (productor == null) {
+
             productor = new Productor();
-            productor.setNombreCompleto(usuario.getNombreUsuario());
-            productor.setTelefono("");
+
+            // Estos datos sí pertenecen al perfil productivo
             productor.setDireccion(chacra.getUbicacion());
-            productor.setDescripcion("Perfil comercial de: " + usuario.getNombreUsuario());
+
+            String nombreParaMostrar;
+
+            if (usuario.getPersona() != null) {
+                nombreParaMostrar = usuario.getPersona().getNombreCompleto();
+            } else {
+                nombreParaMostrar = usuario.getNombreUsuario();
+            }
+
+            productor.setDescripcion(
+                    "Perfil comercial de: " + nombreParaMostrar
+            );
+
+            // Relación bidireccional
+            productor.setUsuario(usuario);
+
+            // Guardamos el productor
             productor = productorRepository.save(productor);
 
+            // Asociamos el productor al usuario
             usuario.setProductor(productor);
+
+            // El usuario pasa a ser PRODUCTOR
             usuario.setRole(Rol.PRODUCTOR);
+
             usuarioRepository.save(usuario);
         }
 
+        // 4. Asociamos la chacra al productor
         chacra.setProductor(productor);
+
+        // 5. Estado inicial
         if (chacra.getEstadoChacra() == null) {
             chacra.setEstadoChacra(EstadoChacra.DISPONIBLE);
         }
+
+        // 6. Guardamos la chacra
         chacraRepository.save(chacra);
     }
 
