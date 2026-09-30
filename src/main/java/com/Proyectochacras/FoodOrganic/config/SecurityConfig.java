@@ -38,28 +38,25 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
 
-                        // Archivos estáticos y multimedia
+                        // 1. Archivos estáticos y multimedia
                         .requestMatchers("/css/**", "/js/**", "/imagenes/**", "/uploads/**", "/static/**").permitAll()
 
-                        // Rutas públicas
-                        .requestMatchers("/", "/index", "/login", "/register","/blog/**",
-                                "/contactoSoporte","/productosOrganicos","/publicaciones","/api/publicaciones/**").permitAll()
+                        // 2. Rutas súper específicas y RESTRINGIDAS (Admin)
+                        .requestMatchers("/blog/nuevo", "/blog/editar/**", "/blog/eliminar/**").hasRole("ADMINISTRADOR")
+                        .requestMatchers("/admin/**", "/admin/blogs/**").hasRole("ADMINISTRADOR")
 
-                        // Sección de blog pública (solo ver)
+                        // 3. Rutas públicas generales
+                        .requestMatchers("/", "/index", "/login", "/register",
+                                "/contactoSoporte", "/productosOrganicos", "/publicaciones",
+                                "/api/publicaciones/**", "/chacra/{id}").permitAll()
+
+                        // 4. Sección de blog pública (solo ver, porque lo de crear ya lo bloqueamos arriba)
                         .requestMatchers("/blog", "/blog/{id}", "/blog/detalle/**").permitAll()
 
-                        // Acciones del blog (solo admin)
-                        .requestMatchers("/blog/nuevo", "/blog/editar/**", "/blog/eliminar/**")
-                        .hasRole("ADMINISTRADOR")
-
-                        // Panel admin completo
-                        .requestMatchers("/admin/**","/admin/blogs/**")
-                        .hasRole("ADMINISTRADOR")
-
-                        // Perfil requiere login
+                        // 5. Perfil requiere login (Cualquier usuario logueado)
                         .requestMatchers("/perfil/**").authenticated()
 
-                        //Todo lo demas requiere login
+                        // 6. Todo lo demás requiere login por defecto (Seguridad por defecto)
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form

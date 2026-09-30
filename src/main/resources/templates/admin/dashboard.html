@@ -2,63 +2,87 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <title>Panel de Administración - Food Organic</title>
-  <link rel="stylesheet" href="/css/admin-dashboard.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración - Organic Food</title>
   <link rel="stylesheet" href="/css/styles.css">
-
+  <link rel="stylesheet" href="/css/admin-dashboard.css">
   <link rel="shortcut icon" href="/imagenes/logo-website.png" type="image/x-icon">
-
 </head>
-<body>
+<body class="admin-body">
 
-<h1>Dashboard Administrativo</h1>
-<nav class="admin-nav">
-  <div class="nav-links">
-    <a th:href="@{/index}">Inicio</a>
-    <a th:href="@{/admin/publicaciones}">Publicaciones</a>
-    <a th:href="@{/admin/blogs}">Blogs</a>
-    <a th:href="@{/logout}">Cerrar Sesión</a>
+<!-- NAVBAR ADMIN -->
+<nav class="admin-navbar">
+  <div class="admin-brand">
+    <img src="/imagenes/logo-website.png" alt="Logo" class="admin-logo">
+    <span>Admin Center</span>
+  </div>
+  <div class="admin-nav-links">
+    <a th:href="@{/index}">🌍 Ver Sitio</a>
+    <a th:href="@{/admin/publicaciones}">🚜 Chacras</a>
+    <a th:href="@{/admin/blogs}">📝 Blogs</a>
+    <a th:href="@{/logout}" class="btn-logout-admin">Cerrar Sesión</a>
   </div>
 </nav>
 
-<div class="dashboard-container">
+<main class="admin-container">
+  <div class="admin-header">
+    <h1>Dashboard Principal</h1>
+    <p>Bienvenido al centro de control de Organic Food.</p>
+  </div>
+
+  <!-- TARJETAS DE MÉTRICAS / ACCESOS -->
   <section class="stats-grid">
     <div class="stat-card">
-      <h3>Publicaciones</h3>
-      <p>Gestiona las chacras activas.</p>
-      <a th:href="@{/admin/publicaciones}" class="btn-admin">Ver Publicaciones</a>
+      <div class="stat-icon">🚜</div>
+      <div class="stat-info">
+        <h3>Publicaciones</h3>
+        <p>Gestiona el estado de las chacras activas e inactivas.</p>
+        <a th:href="@{/admin/publicaciones}" class="btn-admin">Ver Chacras</a>
+      </div>
     </div>
+
     <div class="stat-card">
-      <h3>Blogs</h3>
-      <p>Administrar publicaciones y moderar comentarios.</p>
-      <a th:href="@{/admin/blogs}" class="btn-admin">Gestionar Blogs</a>
+      <div class="stat-icon">📝</div>
+      <div class="stat-info">
+        <h3>Portal de Blogs</h3>
+        <p>Administrar artículos, noticias y moderar contenido.</p>
+        <a th:href="@{/admin/blogs}" class="btn-admin">Gestionar Blogs</a>
+      </div>
     </div>
-    <a th:href="@{/admin/eventos/nuevo}" class="dashboard-card">
-      <h3>Ferias y Eventos</h3>
-      <p>Crear una feria y asociarla a una publicación del Blog.</p>
-    </a>
+
+    <div class="stat-card">
+      <div class="stat-icon">🎪</div>
+      <div class="stat-info">
+        <h3>Ferias y Eventos</h3>
+        <p>Crear ferias locales y vincularlas a publicaciones.</p>
+        <a th:href="@{/admin/eventos/nuevo}" class="btn-admin btn-outline">Crear Evento</a>
+      </div>
+    </div>
   </section>
 
-  <section class="admin-section">
-    <h2>Usuarios Registrados</h2>
+  <!-- TABLA DE USUARIOS -->
+  <section class="admin-table-section">
+    <div class="section-title">
+      <h2>👥 Usuarios Registrados en el Sistema</h2>
+    </div>
     <div class="table-wrapper">
-      <table>
+      <table class="modern-table">
         <thead>
         <tr>
           <th>ID</th>
-          <th>Nombre / Username</th>
-          <th>Email</th>
-          <th>Rol</th>
+          <th>Usuario / Nombre</th>
+          <th>Email de Contacto</th>
+          <th>Nivel de Acceso</th>
           <th>Fecha Registro</th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="u : ${usuarios}">
-          <td th:text="${u.id}"></td>
-          <td th:text="${u.nombreUsuario ?: 'Sin Nombre'}"></td>
+          <td class="td-id" th:text="'#' + ${u.id}"></td>
+          <td class="td-bold" th:text="${u.nombreUsuario ?: 'Sin Nombre'}"></td>
           <td th:text="${u.email}"></td>
           <td>
-            <span th:class="'badge ' + ${u.role}" th:text="${u.role}"></span>
+            <span th:class="'badge badge-' + ${#strings.toLowerCase(u.role)}" th:text="${u.role}"></span>
           </td>
           <td th:text="${u.fechaRegistro}"></td>
         </tr>
@@ -66,7 +90,7 @@
       </table>
     </div>
   </section>
-</div>
+</main>
 
 <footer class="main-footer">
   <div class="footer-content">

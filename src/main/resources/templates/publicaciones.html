@@ -19,7 +19,7 @@
     <div class="user-info" th:if="${usuario != null}">
         <a th:href="@{/perfil}">
             <img id="nav-profile-pic"
-                 th:src="${usuario.fotoPerfil != null} ? ${usuario.fotoPerfil} : '/imagenes/avatar-session.jpg'"
+                 th:src="${#strings.isEmpty(usuario.fotoPerfil)} ? '/imagenes/avatar-session.jpg' : ${usuario.fotoPerfil}"
                  alt="Avatar" class="avatar-navbar">
         </a>
         <span id="nav-username" th:text="${usuario.nombreUsuario}">Federico Bitsch</span>

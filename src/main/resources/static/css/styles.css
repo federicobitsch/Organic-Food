@@ -195,10 +195,13 @@ button:hover {
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-/* Footer Profesional */
+
+/* =========================
+   FOOTER GLOBAL Y UNIFICADO
+========================= */
 .main-footer {
-    background-color: var(--verde-oscuro);
-    color: var(--blanco);
+    background-color: #1b4332; /* El verde oscuro profesional */
+    color: #ffffff;
     text-align: center;
     padding: 30px 20px;
     width: 100%;
@@ -206,12 +209,20 @@ button:hover {
     box-sizing: border-box;
 }
 
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Espaciado perfecto entre las dos líneas */
+}
+
 .footer-content p {
-    margin: 5px 0;
+    margin: 0;
     font-size: 0.95rem;
     opacity: 0.9;
 }
 
 .footer-content strong {
-    color: #b7e4c7; /* Un verde clarito para resaltar nombres */
+    color: #b7e4c7; /* Verde clarito para resaltar tu nombre y la marca */
 }

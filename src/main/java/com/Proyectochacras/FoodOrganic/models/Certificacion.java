@@ -10,19 +10,22 @@ public class Certificacion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 200)
-    private String nombre;
-
-    @Column(name = "entidad_emisora", length = 200)
-    private String entidadEmisora;
-
-    @Column(length = 1000)
-    private String descripcion;
+    @Column(nullable = false)
+    private String nombreCert;
 
     @Column(nullable = false)
-    private Boolean activo = true;
+    private String entidadEmisora;
 
-    public Certificacion() {}
+    public Certificacion() {
+    }
 
-    // Getters y setters
+    // Getters y Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getNombreCert() { return nombreCert; }
+    public void setNombreCert(String nombreCert) { this.nombreCert = nombreCert; }
+
+    public String getEntidadEmisora() { return entidadEmisora; }
+    public void setEntidadEmisora(String entidadEmisora) { this.entidadEmisora = entidadEmisora; }
 }

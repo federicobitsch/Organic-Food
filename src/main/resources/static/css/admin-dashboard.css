@@ -1,136 +1,338 @@
-/* Paleta de colores Admin: Verdes oscuros y grises profesionales */
-body {
-    font-family: 'Segoe UI', sans-serif;
-    background-color: #f4f7f6;
+/* =========================================
+   VARIABLES Y ESTILOS BASE - ADMIN PANEL
+========================================= */
+:root {
+    --admin-bg: #f4f7f6;
+    --admin-card: #ffffff;
+    --admin-primary: #1b4332;
+    --admin-accent: #2d6a4f;
+    --admin-text: #2b2b2b;
+    --admin-text-light: #6c757d;
+    --shadow-sm: 0 2px 10px rgba(0,0,0,0.05);
+    --shadow-md: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.admin-body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--admin-bg);
     margin: 0;
+    color: var(--admin-text);
 }
 
-/* =========================
-   NAVBAR
-========================= */
-.nav-container {
-    background-color: #ffffff;
-    border-bottom: 1px solid #e0e0e0;
+.admin-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    min-height: 70vh;
+}
+
+/* =========================================
+   NAVBAR ADMINISTRADOR
+========================================= */
+.admin-navbar {
+    background-color: var(--admin-primary);
+    padding: 15px 40px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    padding: 12px 40px;
+    box-shadow: var(--shadow-md);
 }
 
-
-.nav-links a {
-    text-decoration: none;
-    color: #2e8b57;
-    font-weight: 600;
-    margin: 0 10px;
-    transition: color 0.3s ease;
-}
-
-.nav-links a:hover {
-    color: #256f46;
-}
-
-.user-info {
+.admin-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-}
-
-.avatar-navbar {
-    height: 40px;
-    width: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #2e8b57;
-}
-
-#nav-username {
+    gap: 12px;
+    color: white;
+    font-size: 1.2rem;
     font-weight: 600;
-    color: #333;
+    letter-spacing: 0.5px;
 }
 
-h1{
-    margin:auto !important;
-    padding:12px important;
+.admin-logo {
+    height: 35px;
+    filter: brightness(0) invert(1);
 }
-/* Tarjetas */
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+.admin-nav-links {
+    display: flex;
     gap: 20px;
+    align-items: center;
+}
+
+.admin-nav-links a {
+    text-decoration: none;
+    color: #e9ecef;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.admin-nav-links a:hover {
+    color: #9eff58;
+}
+
+.btn-logout-admin {
+    border: 1px solid #ff4d4d;
+    color: #ff4d4d !important;
+    padding: 6px 16px;
+    border-radius: 20px;
+}
+
+.btn-logout-admin:hover {
+    background-color: #ff4d4d;
+    color: white !important;
+}
+
+/* =========================================
+   HEADER DEL DASHBOARD
+========================================= */
+.admin-header {
     margin-bottom: 40px;
 }
 
+.admin-header h1 {
+    font-size: 2.2rem;
+    color: var(--admin-primary);
+    margin: 0 0 10px 0;
+}
+
+.admin-header p {
+    color: var(--admin-text-light);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* =========================================
+   TARJETAS DE MÉTRICAS (GRID)
+========================================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
 .stat-card {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-    border-left: 5px solid #40916c;
-}
-
-/* Tablas */
-.table-wrapper {
-    background: white;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-}
-
-/* admin-dashboard.css */
-.table-wrapper {
-    background: #fff;
+    background: var(--admin-card);
     border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    overflow: hidden;
-    margin: 20px 0;
+    padding: 30px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    box-shadow: var(--shadow-sm);
+    border-top: 4px solid var(--admin-accent);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-table {
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    background: #e8f5e9;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.stat-info h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.3rem;
+    color: var(--admin-primary);
+}
+
+.stat-info p {
+    color: var(--admin-text-light);
+    font-size: 0.95rem;
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+}
+
+.btn-admin {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--admin-accent);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-admin:hover {
+    background-color: var(--admin-primary);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--admin-accent);
+    color: var(--admin-accent);
+}
+
+.btn-outline:hover {
+    color: white;
+}
+
+/* =========================================
+   TABLA MODERNA DE USUARIOS
+========================================= */
+.admin-table-section {
+    background: var(--admin-card);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: var(--shadow-sm);
+}
+
+.section-title h2 {
+    margin: 0 0 25px 0;
+    color: var(--admin-primary);
+    font-size: 1.5rem;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.modern-table {
     width: 100%;
     border-collapse: collapse;
-}
-
-h2{
-    display: flex
-    text-align: center;
-    justify-content:center;
-}
-
-th {
-    background-color: #2e8b57;
-    color: white;
-    padding: 15px;
     text-align: left;
 }
 
-td {
-    padding: 12px 15px;
-    border-bottom: 1px solid #eee;
+.modern-table th {
+    background-color: #f8f9fa;
+    color: var(--admin-text-light);
+    padding: 15px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.modern-table td {
+    padding: 18px 15px;
+    border-bottom: 1px solid #f1f3f5;
     vertical-align: middle;
+    color: var(--admin-text);
+    font-size: 0.95rem;
 }
 
-
-.btn-admin{
-     text-decoration: none;
-     color:black;
-     background:#9eff58;
-     font-size:15 px;
-
-}
-/* Estilo para Soft-Delete */
-.fila-eliminada {
-    background-color: #fdf2f2;
-    opacity: 0.7;
-    text-decoration: line-through;
+.modern-table tr:hover td {
+    background-color: #fcfcfc;
 }
 
+.td-id {
+    color: var(--admin-text-light) !important;
+    font-weight: 600;
+}
+
+.td-bold {
+    font-weight: 600;
+    color: var(--admin-primary) !important;
+}
+
+/* =========================================
+   BADGES (Etiquetas de Rol)
+========================================= */
 .badge {
-    padding: 4px 10px;
+    padding: 6px 12px;
     border-radius: 20px;
-    font-size: 0.8em;
-    font-weight: bold;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
-.DISPONIBLE { background: #d4edda; color: #155724; }
-.ELIMINADA { background: #f8d7da; color: #721c24; }; }
+/* Clases dinámicas según el Rol generado en Thymeleaf */
+.badge-administrador { background: #fee2e2; color: #dc2626; }
+.badge-productor { background: #dcfce7; color: #166534; }
+.badge-usuario { background: #e0e7ff; color: #3730a3; }
+
+
+/* =========================================
+   LAYOUT A DOS COLUMNAS (Formulario y Tabla)
+========================================= */
+.admin-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* El formulario ocupa 1 parte, la tabla 2 partes */
+    gap: 30px;
+    align-items: start;
+}
+
+/* En pantallas chicas (Netbooks o celulares), se pone uno debajo del otro */
+@media (max-width: 900px) {
+    .admin-grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   FORMULARIOS DEL PANEL ADMIN
+========================================= */
+.admin-form-section {
+    background: var(--admin-card);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: var(--shadow-sm);
+    border-top: 4px solid var(--admin-accent);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--admin-primary);
+    margin-bottom: 8px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: var(--admin-text);
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--admin-accent);
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    font-size: 1.05rem;
+    margin-top: 10px;
+    cursor: pointer;
+    border: none;
+}
+
+/* Botón pequeño para eliminar en las tablas */
+.btn-delete-sm {
+    text-decoration: none;
+    background-color: #fee2e2;
+    color: #dc2626;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid #f87171;
+    transition: all 0.3s ease;
+}
+
+.btn-delete-sm:hover {
+    background-color: #dc2626;
+    color: white;
+}

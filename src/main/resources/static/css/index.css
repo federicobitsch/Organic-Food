@@ -603,52 +603,59 @@ header h1 {
 }
 
 
-
-/* ==================================================
-   Footer
-   ================================================== */
-footer {
-    background-color: #5a9d72;
-    color: white;
-    padding: 20px;
+/* =========================
+   REDES SOCIALES (Botones Profesionales)
+========================= */
+.social-pro-section {
     text-align: center;
-    width: 100%;
-    margin-top: 50px;
-    box-sizing: border-box; /* Incluir padding en el ancho */
+    padding: 40px 20px;
+    background-color: transparent; /* Se adapta al fondo de la página */
 }
 
-.footer-content {
+.social-pro-section h2 {
+    color: #1b4332;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+.social-buttons-container {
     display: flex;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
-    gap: 15px;
+    gap: 20px;
+    flex-wrap: wrap; /* Si lo abren en celular, bajan de a uno */
 }
 
-.social-media-icons {
-    text-align: center;
+.social-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 25px;
+    border-radius: 50px; /* Da el efecto de píldora perfecto */
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.social-media-icons a {
-    margin: 0 15px;
-    display: inline-block;
+.social-btn:hover {
+    transform: translateY(-4px); /* Se levanta un poquito al pasar el mouse */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
 }
 
-.social-media-icons img {
-    width: 30px;
-    height: auto;
-    filter: none; /* Aseguramos que no tengan filtros que los oculten */
+.social-btn.facebook { background-color: #3b5998; }
+.social-btn.twitter { background-color: #000000; }
+.social-btn.instagram {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
 }
 
-.social-media-icons img:hover {
-    transform: scale(1.1);
+.social-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    /* Esto convierte CUALQUIER imagen (incluso la de Instagram con fondo) en una silueta blanca perfecta */
+    filter: brightness(0) invert(1);
 }
 
-footer p {
-    font-size: 0.9em;
-    margin: 5px 0 0;
-    color: #f0f0f0;
-}
 .avatar-navbar {
     height: 40px;
     width: 40px;
@@ -657,11 +664,34 @@ footer p {
     border: 2px solid #2e8b57;
 }
 
+/* =========================
+   FOOTER GLOBAL
+========================= */
 .main-footer {
-    background-color: #1b4332;
-    color: white;
+    background-color: #1b4332; /* El verde oscuro profesional */
+    color: #ffffff;
     text-align: center;
-    padding: 20px;
-    margin-top: 50px;
+    padding: 30px 20px;
     width: 100%;
+    margin-top: 60px;
+    box-sizing: border-box;
 }
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Espaciado perfecto entre las dos líneas */
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.footer-content strong {
+    color: #b7e4c7; /* Verde clarito para resaltar tu nombre y la marca */
+}
+
