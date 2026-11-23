@@ -3,6 +3,8 @@ package com.Proyectochacras.FoodOrganic.models;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "eventos")
@@ -16,6 +18,8 @@ public class Evento {
     @JoinColumn(name = "blog_id", nullable = false, unique = true)
     private Blog blog;
 
+    private String titulo;
+
     @Column(nullable = false)
     private LocalDateTime fechaInicio;
 
@@ -28,6 +32,18 @@ public class Evento {
 
     private LocalDateTime fechaLimiteInscripcion;
 
+
+    @OneToMany(mappedBy = "evento", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<InscripcionEvento> inscripciones = new ArrayList<>();
+
+    // Getter y Setter
+    public List<InscripcionEvento> getInscripciones() {
+        return inscripciones;
+    }
+
+    public void setInscripciones(List<InscripcionEvento> inscripciones) {
+        this.inscripciones = inscripciones;
+    }
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private EstadoEvento estado = EstadoEvento.PROGRAMADO;
@@ -52,6 +68,14 @@ public class Evento {
 
     public LocalDateTime getFechaInicio() {
         return fechaInicio;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
     }
 
     public void setFechaInicio(LocalDateTime fechaInicio) {

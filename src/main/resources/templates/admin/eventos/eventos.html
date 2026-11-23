@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Ferias - Admin Center</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/admin-dashboard.css">
+  <link rel="shortcut icon" href="/imagenes/logo-website.png" type="image/x-icon">
+</head>
+<body class="admin-body">
+
+<nav class="admin-navbar">
+  <div class="admin-brand">
+    <img src="/imagenes/logo-website.png" alt="Logo" class="admin-logo">
+    <span>Admin Center</span>
+  </div>
+  <div class="admin-nav-links">
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+    <a th:href="@{/admin/publicaciones}">Chacras</a>
+    <a th:href="@{/admin/certificaciones}">Certificaciones</a>
+    <a th:href="@{/admin/eventos}" style="color: #9eff58; font-weight: bold;">Ferias</a>
+    <a th:href="@{/logout}" class="btn-logout-admin">Cerrar Sesión</a>
+  </div>
+</nav>
+
+<main class="admin-container">
+  <div class="admin-header" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+      <h1>Gestión de Ferias y Eventos</h1>
+      <p>Administre las fechas de encuentros y vea los productores inscriptos.</p>
+    </div>
+    <div>
+      <a th:href="@{/admin/eventos/nuevo}" class="btn-admin" style="text-decoration: none; padding: 10px 20px; background-color: #2e8b57; color: white; border-radius: 6px;">+ Nueva Feria</a>
+    </div>
+  </div>
+
+  <!-- Mensajes de éxito o error -->
+  <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}" style="padding: 10px; background: #d4edda; color: #155724; margin-bottom: 20px; border-radius: 5px;"></div>
+  <div th:if="${error}" class="alert alert-danger" th:text="${error}" style="padding: 10px; background: #f8d7da; color: #721c24; margin-bottom: 20px; border-radius: 5px;"></div>
+
+  <section class="admin-table-section">
+    <div class="table-wrapper">
+      <table class="modern-table" style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+        <thead>
+        <tr style="background-color: #1b4332; color: white; text-align: left;">
+          <th style="padding: 12px;">ID</th>
+          <th style="padding: 12px;">Título / Blog</th>
+          <th style="padding: 12px;">Inicio</th>
+          <th style="padding: 12px;">Ubicación</th>
+          <th style="padding: 12px;">Cupos</th>
+          <th style="padding: 12px; text-align: center;">Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="feria : ${ferias}" style="border-bottom: 1px solid #eee;">
+          <td style="padding: 12px;" th:text="${feria.id}"></td>
+          <td style="padding: 12px; font-weight: bold;" th:text="${feria.blog != null ? feria.blog.titulo : 'Sin asociar'}"></td>
+          <td style="padding: 12px;" th:text="${#temporals.format(feria.fechaInicio, 'dd/MM/yyyy HH:mm')}"></td>
+          <td style="padding: 12px;" th:text="${feria.ubicacion}"></td>
+          <td style="padding: 12px;" th:text="${feria.cupoMaximo}"></td>
+          <td style="padding: 12px; text-align: center;">
+            <a th:href="@{/admin/eventos/{id}/inscriptos(id=${feria.id})}" style="background-color: #2d6a4f; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 0.9rem;">Ver Inscriptos</a>
+          </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(ferias)}">
+          <td colspan="6" style="text-align: center; padding: 30px; color: #666;">No hay ferias registradas en el sistema.</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="main-footer" style="margin-top: 50px; text-align: center; padding: 20px; color: #666;">
+  <p>&copy; 2026 <strong>Organic Food</strong>. Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>

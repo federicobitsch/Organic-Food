@@ -8,10 +8,10 @@ import com.Proyectochacras.FoodOrganic.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import java.security.Principal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
-import java.security.Principal;
 import java.util.Base64;
 
 @Controller
@@ -61,7 +61,7 @@ public class AdminBlogController {
             }
             blogService.guardar(blog);
             return "redirect:/admin/blogs";
-        } catch(IOException e){
+        } catch (IOException e) {
             return "redirect:/admin/blogs?error=upload";
         }
     }
@@ -87,15 +87,19 @@ public class AdminBlogController {
 
     // Borrado Lógico de un Blog
     @PostMapping("/eliminar/{id}")
-    public String eliminarBlog(@PathVariable Long id) {
-        blogService.eliminarLogico(id);
+    public String eliminarBlog(@PathVariable Long id, Principal principal) {
+        // Pasamos el email del administrador al servicio
+        blogService.eliminarLogico(id, principal.getName());
         return "redirect:/admin/blogs";
     }
 
     @PostMapping("/eliminar-comentario/{id}")
-    public String eliminarComentario(@PathVariable Long id, @RequestParam Long blogId) {
-        comentarioService.eliminarComentario(id);
-        // Redirige al detalle del blog en la vista pública o al panel admin
+    public String eliminarComentario(@PathVariable Long id, @RequestParam Long blogId, Principal principal) {
+        // Protección de seguridad: si la sesión expiró, registramos que fue el "SISTEMA" para no romper el código
+        String emailUsuario = (principal != null) ? principal.getName() : "SISTEMA (Sesión Expirada)";
+
+        comentarioService.eliminarComentario(id,emailUsuario);
+
         return "redirect:/blog/" + blogId;
     }
 }

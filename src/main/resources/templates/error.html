@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviso del Sistema - Organic Food</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/error-page.css">
+    <link rel="shortcut icon" href="/imagenes/logo-website.png" type="image/x-icon">
+</head>
+<body class="error-body">
+
+<div class="error-container">
+    <div class="error-brand">
+        <img src="/imagenes/logo-navbar.PNG" alt="Logo Organic Food" class="error-logo">
+    </div>
+
+    <div class="error-content">
+        <h1 th:text="${titulo}">Error</h1>
+        <p class="error-message" th:text="${mensaje}">Detalle del error.</p>
+
+        <div class="error-actions">
+            <a th:href="@{/index}" class="btn-primary-error">Volver al Inicio</a>
+            <a th:href="@{/contactoSoporte}" class="btn-outline-error">Contactar Soporte</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

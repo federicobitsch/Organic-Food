@@ -13,6 +13,7 @@
 
 <header>
     <h1>BLOG - Organic Food</h1>
+
     <nav class="nav-container">
         <div class="user-info" th:if="${usuario != null}">
             <a th:href="@{/perfil}">
@@ -27,7 +28,7 @@
             <a th:href="@{/index}">Inicio</a>
             <a th:href="@{/contactoSoporte}">Soporte</a>
             <a th:href="@{/publicaciones}">Publicaciones</a>
-            <a th:href="@{/productosOrganicos}">Productos Orgánicos</a>
+            <a th:href="@{/productosOrganicos}">Productos Organicos </a>
             <a th:href="@{/login}" sec:authorize="!isAuthenticated()" class="btn-login">Iniciar sesión</a>
 
             <a th:href="@{/admin/dashboard}" th:if="${usuario != null && usuario.role.name() == 'ADMINISTRADOR'}" class="admin-link">Panel Admin</a>

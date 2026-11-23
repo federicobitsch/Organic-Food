@@ -1,0 +1,88 @@
+/* =========================
+   PANTALLA DE ERROR GLOBAL
+========================= */
+.error-body {
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.error-container {
+    background: #ffffff;
+    max-width: 550px;
+    width: 90%;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+    text-align: center;
+    border-top: 6px solid #1b4332;
+}
+
+.error-brand {
+    background-color: #f1f4f2;
+    padding: 30px 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.error-logo {
+    height: 70px;
+    object-fit: contain;
+}
+
+.error-content {
+    padding: 40px 30px;
+}
+
+.error-content h1 {
+    color: #1b4332;
+    font-size: 1.8rem;
+    margin: 0 0 15px 0;
+    font-weight: 700;
+}
+
+.error-message {
+    color: #495057;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 35px 0;
+}
+
+.error-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary-error {
+    background-color: #1b4332;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary-error:hover {
+    background-color: #2d6a4f;
+}
+
+.btn-outline-error {
+    background-color: transparent;
+    color: #1b4332;
+    border: 1px solid #1b4332;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-error:hover {
+    background-color: #f1f4f2;
+}

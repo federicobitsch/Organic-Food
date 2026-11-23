@@ -19,41 +19,37 @@ function previewImage(event) {
 }
 function guardarPerfil() {
     const formData = new FormData();
-    const username = document.getElementById("username").value.trim();
+
+    // Capturamos los valores del HTML
+    const username = document.getElementById("username") ? document.getElementById("username").value.trim() : "";
+    const nombrePersona = document.getElementById("nombrePersona").value.trim();
+    const apellidoPersona = document.getElementById("apellidoPersona").value.trim();
+    const dni = document.getElementById("dni").value.trim();
     const bio = document.getElementById("bio").value.trim();
     const email = document.getElementById("email").value;
 
-    // Validación básica de nombre
-    if (!username) {
-        Swal.fire('Atención', 'El nombre no puede estar vacío', 'warning');
+    if (!nombrePersona || !apellidoPersona) {
+        Swal.fire('Atención', 'El nombre y el apellido son obligatorios', 'warning');
         return;
     }
 
-    formData.append("username", username);
-    formData.append("email", email);
+    // Cargamos el FormData para el backend
+    formData.append("username", username || nombrePersona);
+    formData.append("nombrePersona", nombrePersona);
+    formData.append("apellidoPersona", apellidoPersona); // <--- AHORA VIAJA EL APELLIDO REAL
+    formData.append("dni", dni);
     formData.append("bio", bio);
+    formData.append("email", email);
+    formData.append("telefono", "Sin registrar");
 
-    const foto = document.getElementById("profile-image").files[0];
-
-    if (foto) {
-        // VALIDACIÓN DE PESO (Ejemplo: 2MB máximo)
-        const pesoMaximo = 2 * 1024 * 1024; // 2MB en bytes
-        if (foto.size > pesoMaximo) {
-            Swal.fire({
-                title: 'Foto muy pesada',
-                text: 'La imagen debe pesar menos de 2MB. Por favor, elegí otra.',
-                icon: 'error',
-                confirmButtonColor: '#2e8b57'
-            });
-            return; // Corta la ejecución aquí
-        }
-        formData.append("profilePic", foto);
+    const fotoInput = document.getElementById("profile-image");
+    if (fotoInput && fotoInput.files.length > 0) {
+        formData.append("profilePic", fotoInput.files[0]);
     }
 
-    // Mostrar un "Cargando..." mientras se procesa
     Swal.fire({
         title: 'Actualizando...',
-        text: 'Estamos guardando tus cambios en Organic Food',
+        text: 'Guardando tus datos en Organic Food',
         allowOutsideClick: false,
         didOpen: () => { Swal.showLoading(); }
     });
@@ -62,25 +58,24 @@ function guardarPerfil() {
         method: "POST",
         body: formData
     })
-    .then(response => {
-        if (response.ok) {
-            Swal.fire({
-                title: '¡Excelente!',
-                text: 'Tu perfil se actualizó correctamente.',
-                icon: 'success',
-                confirmButtonColor: '#2e8b57'
-            }).then(() => {
-                actualizarNavbarDesdeBackend();
-                window.location.href = "/index"; // Redirigir al éxito
-            });
-        } else {
-            throw new Error("Error en la respuesta");
-        }
-    })
-    .catch(error => {
-        console.error("Error:", error);
-        Swal.fire('Error', 'No pudimos actualizar tu perfil. Intentá más tarde.', 'error');
-    });
+        .then(response => {
+            if (response.ok) {
+                Swal.fire({
+                    title: '¡Excelente!',
+                    text: 'Perfil actualizado con éxito.',
+                    icon: 'success',
+                    confirmButtonColor: '#2e8b57'
+                }).then(() => {
+                    window.location.reload();
+                });
+            } else {
+                throw new Error("Error en la respuesta del servidor");
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            Swal.fire('Error', 'No pudimos actualizar tu perfil.', 'error');
+        });
 }
 
 function cargarPerfilDesdeBackend() {
@@ -94,6 +89,10 @@ function cargarPerfilDesdeBackend() {
             document.getElementById("bio").value = data.bio;
             document.getElementById("role").value = data.rol;
             document.getElementById("register-date").value = data.fechaRegistro;
+
+            if (document.getElementById("dni")) {
+                document.getElementById("dni").value = data.dni || '';
+            }
             // En cargarPerfilDesdeBackend() dentro de tu perfil.js
             if (data.profilePic) {
                 // Si la data ya viene con el prefijo 'data:image...', se asigna directo

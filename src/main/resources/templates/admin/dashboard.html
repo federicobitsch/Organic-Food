@@ -13,49 +13,61 @@
 <!-- NAVBAR ADMIN -->
 <nav class="admin-navbar">
   <div class="admin-brand">
-    <img src="/imagenes/logo-website.png" alt="Logo" class="admin-logo">
+    <img src="/imagenes/logo-navbar.PNG" alt="Logo" class="admin-logo">
     <span>Admin Center</span>
   </div>
   <div class="admin-nav-links">
-    <a th:href="@{/index}">🌍 Ver Sitio</a>
-    <a th:href="@{/admin/publicaciones}">🚜 Chacras</a>
-    <a th:href="@{/admin/blogs}">📝 Blogs</a>
+    <a th:href="@{/index}">Inicio</a>
+    <a th:href="@{/admin/publicaciones}">Chacras</a>
+    <a th:href="@{/admin/certificaciones}">Certificaciones</a>
+    <a th:href="@{/ferias}">Ferias</a>
+    <a th:href="@{/admin/blogs}">Blogs</a>
+    <a th:href="@{/admin/auditoria}">Auditoría</a>
     <a th:href="@{/logout}" class="btn-logout-admin">Cerrar Sesión</a>
   </div>
 </nav>
 
 <main class="admin-container">
-  <div class="admin-header">
-    <h1>Dashboard Principal</h1>
-    <p>Bienvenido al centro de control de Organic Food.</p>
-  </div>
-
   <!-- TARJETAS DE MÉTRICAS / ACCESOS -->
   <section class="stats-grid">
     <div class="stat-card">
-      <div class="stat-icon">🚜</div>
       <div class="stat-info">
         <h3>Publicaciones</h3>
-        <p>Gestiona el estado de las chacras activas e inactivas.</p>
+        <p>Gestión de estado de las chacras activas e inactivas.</p>
         <a th:href="@{/admin/publicaciones}" class="btn-admin">Ver Chacras</a>
       </div>
     </div>
 
     <div class="stat-card">
-      <div class="stat-icon">📝</div>
       <div class="stat-info">
-        <h3>Portal de Blogs</h3>
-        <p>Administrar artículos, noticias y moderar contenido.</p>
-        <a th:href="@{/admin/blogs}" class="btn-admin">Gestionar Blogs</a>
+        <h3>Certificaciones</h3>
+        <p>Administración del catálogo de sellos oficiales.</p>
+        <a th:href="@{/admin/certificaciones}" class="btn-admin">Ver Certificaciones</a>
       </div>
     </div>
 
     <div class="stat-card">
-      <div class="stat-icon">🎪</div>
       <div class="stat-info">
         <h3>Ferias y Eventos</h3>
-        <p>Crear ferias locales y vincularlas a publicaciones.</p>
-        <a th:href="@{/admin/eventos/nuevo}" class="btn-admin btn-outline">Crear Evento</a>
+        <p>Gestión de eventos y control de inscripciones.</p>
+        <a th:href="@{/admin/eventos}" class="btn-admin">Gestionar Ferias</a>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-info">
+        <h3>Portal de Blogs</h3>
+        <p>Administración de artículos y moderación de contenido.</p>
+        <a th:href="@{/admin/blogs}" class="btn-admin">Gestionar Blogs</a>
+      </div>
+    </div>
+
+    <!-- TARJETA EXCLUSIVA DE AUDITORÍA -->
+    <div class="stat-card" style="border-left-color: #1b4332; background-color: #f8fcf9;">
+      <div class="stat-info">
+        <h3 style="color: #1b4332;">Registro de Auditoría</h3>
+        <p>Trazabilidad del sistema y revisión de movimientos críticos.</p>
+        <a th:href="@{/admin/auditoria}" class="btn-admin" style="background-color: #1b4332;">Ver Historial</a>
       </div>
     </div>
   </section>
@@ -63,7 +75,7 @@
   <!-- TABLA DE USUARIOS -->
   <section class="admin-table-section">
     <div class="section-title">
-      <h2>👥 Usuarios Registrados en el Sistema</h2>
+      <h2>Usuarios Registrados en el Sistema</h2>
     </div>
     <div class="table-wrapper">
       <table class="modern-table">

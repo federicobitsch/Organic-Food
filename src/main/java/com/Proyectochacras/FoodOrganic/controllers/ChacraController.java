@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/publicaciones") // Mantenemos esta URL para que tu JavaScript siga funcionando perfecto
+@RequestMapping("/api/publicaciones")
 public class ChacraController {
 
     @Autowired
@@ -28,7 +28,7 @@ public class ChacraController {
     public ResponseEntity<String> crear(@RequestBody Chacra chacra,
                                         @AuthenticationPrincipal UserDetails userDetails) {
         try {
-            // CORREGIDO: Promoción automática de rol al crear la chacra
+
             chacraService.crearChacraUsuario(userDetails.getUsername(), chacra);
             return ResponseEntity.ok("Chacra creada y perfil promovido a Productor correctamente");
         } catch (Exception e) {

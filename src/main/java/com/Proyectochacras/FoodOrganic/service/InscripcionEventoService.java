@@ -16,6 +16,9 @@ public class InscripcionEventoService {
     private UsuarioRepository usuarioRepository;
 
     @Autowired
+    private HistorialAuditoriaService auditoriaService;
+
+    @Autowired
     private EventoRepository eventoRepository;
 
     @Autowired
@@ -106,6 +109,13 @@ public class InscripcionEventoService {
         // 8. Crear inscripción
         InscripcionEvento inscripcion =
                 new InscripcionEvento();
+
+
+        if (inscripcionEventoRepository.existsByEventoIdAndProductorId(evento.getId(), productor.getId())) {
+            throw new RuntimeException(
+                    "Ya estas inscripto en este evento"
+            );
+        }
 
         inscripcion.setEvento(evento);
         inscripcion.setProductor(productor);

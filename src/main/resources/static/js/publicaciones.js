@@ -1,5 +1,4 @@
-// Variable global para configurar si usamos imágenes o no por ahora
-const USAR_IMAGENES = false;
+const USAR_IMAGENES = true;
 
 async function cargarPublicaciones() {
     try {
@@ -62,8 +61,9 @@ async function cargarPublicaciones() {
             htmlContent += `
                 <div style="padding: 20px;">
                     <h3 style="margin: 0 0 10px 0; color: #1b5e20; font-size: 1.4rem;">${p.nombre}</h3>
-                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 15px; min-height: 40px;">${p.descripcion}</p>
-                    <p style="margin: 5px 0; font-size: 0.9rem; color: #333;"><strong> Ubicación:</strong><br>${p.ubicacion}</p>
+                    <p style="color: #666; font-size: 0.95rem; margin-bottom: 15px; min-height: 40px;">${p.descripcion || 'Sin descripción'}</p>
+                    <p style="margin: 5px 0; font-size: 0.9rem; color: #333;"><strong>Ubicación:</strong><br>${p.ubicacion || 'No especificada'}</p>
+                    <p style="margin: 5px 0; font-size: 0.9rem; color: #333;"><strong>Contacto:</strong> ${p.telefono || 'No disponible'}</p>
                     <p style="margin: 15px 0 0 0; font-size: 0.9rem;">
                         <strong>Estado:</strong>
                         <span style="color: #2e7d32; font-weight: bold; text-transform: uppercase;">${p.estadoChacra}</span>
@@ -91,14 +91,37 @@ async function cargarPublicaciones() {
     }
 }
 
-async function guardarPublicacion(event) {
-    if (event) event.preventDefault(); // Evita que el formulario recargue la página
 
-    const nombreInput = document.getElementById('nombreChacra').value.trim();
+function convertirImagenBase64(archivo) {
+    return new Promise((resolve, reject) => {
+        const lector = new FileReader();
+
+        lector.onload = () => {
+            resolve(lector.result);
+        };
+
+        lector.onerror = () => {
+            reject(new Error("No se pudo leer la imagen"));
+        };
+
+        lector.readAsDataURL(archivo);
+    });
+}
+
+
+async function guardarPublicacion(event) {
+    if (event) event.preventDefault();
+
+    const elNombre = document.getElementById('nombreChacra');
+    if (!elNombre) {
+        console.error("No se encontró el elemento con id 'nombreChacra'");
+        return;
+    }
+
+    const nombreInput = elNombre.value.trim();
     if (!nombreInput) { alert("El nombre de la chacra es obligatorio."); return; }
 
     try {
-        // Validación de nombres duplicados
         const responseList = await fetch('/api/publicaciones');
         const publicaciones = await responseList.json();
 
@@ -110,14 +133,44 @@ async function guardarPublicacion(event) {
             }
         }
 
-        // Construimos los datos (Sin procesar imagen Base64 por ahora)
+        // Lectura protegida con operadores opcionales o valores por defecto
+
+
+        const inputImagen = document.getElementById('imagenPrincipalFile');
+        const archivoImagen = inputImagen?.files?.[0];
+
+        let imagenPrincipal = '';
+
+        if (archivoImagen) {
+            const tiposPermitidos = [
+                'image/jpeg',
+                'image/png',
+                'image/webp'
+            ];
+
+            if (!tiposPermitidos.includes(archivoImagen.type)) {
+                alert("Seleccioná una imagen JPG, PNG o WebP.");
+                return;
+            }
+
+            if (archivoImagen.size > 5 * 1024 * 1024) {
+                alert("La imagen no puede superar los 5 MB.");
+                return;
+            }
+
+            imagenPrincipal = await convertirImagenBase64(archivoImagen);
+        }
+
+
         const data = {
             nombre: nombreInput,
-            descripcion: document.getElementById('descripcion').value,
-            ubicacion: document.getElementById('ubicacionChacra').value,
-            estadoChacra: document.getElementById('estadoChacra').value,
-            imagenPrincipal: null
+            descripcion: document.getElementById('descripcion')?.value || '',
+            ubicacion: document.getElementById('ubicacionChacra')?.value || '',
+            estadoChacra: document.getElementById('estadoChacra')?.value || 'DISPONIBLE',
+            telefono: document.getElementById('telefono')?.value || '',
+            imagenPrincipal: imagenPrincipal
         };
+
 
         const responseCreate = await fetch('/api/publicaciones/crear', {
             method: 'POST',
@@ -126,14 +179,33 @@ async function guardarPublicacion(event) {
         });
 
         if(responseCreate.ok) {
+
             alert("¡Chacra publicada exitosamente en Organic Food!");
             cargarPublicaciones();
 
-            // Limpiar formulario
-            document.getElementById('nombreChacra').value = "";
-            document.getElementById('descripcion').value = "";
-            document.getElementById('ubicacionChacra').value = "";
-            document.getElementById('estadoChacra').value = "DISPONIBLE"; // Reset a default
+            // Limpiar formulario de forma segura si existen
+            if (document.getElementById('nombreChacra')) document.getElementById('nombreChacra').value = "";
+            if (document.getElementById('descripcion')) document.getElementById('descripcion').value = "";
+            if (document.getElementById('ubicacionChacra')) document.getElementById('ubicacionChacra').value = "";
+            if (document.getElementById('telefono')) document.getElementById('telefono').value = "";
+            if (document.getElementById('estadoChacra')) document.getElementById('estadoChacra').value = "DISPONIBLE";
+
+            if (inputImagen) {
+                inputImagen.value = '';
+            }
+
+            const preview = document.getElementById('chacra-preview');
+
+            if (preview) {
+                preview.removeAttribute('src');
+                preview.style.display = 'none';
+            }
+
+            if (imagenPreviewURL) {
+                URL.revokeObjectURL(imagenPreviewURL);
+                imagenPreviewURL = null;
+            }
+
         } else {
             alert("Error al guardar: " + await responseCreate.text());
         }
@@ -143,6 +215,52 @@ async function guardarPublicacion(event) {
         alert("Ocurrió un error de conexión con el servidor.");
     }
 }
+
+
+let imagenPreviewURL = null;
+
+function previewChacraImage(event) {
+    const archivo = event.target.files[0];
+    const preview = document.getElementById('chacra-preview');
+
+    if (imagenPreviewURL) {
+        URL.revokeObjectURL(imagenPreviewURL);
+        imagenPreviewURL = null;
+    }
+
+    if (!archivo) {
+        preview.removeAttribute('src');
+        preview.style.display = 'none';
+        return;
+    }
+
+    const tiposPermitidos = [
+        'image/jpeg',
+        'image/png',
+        'image/webp'
+    ];
+
+    if (!tiposPermitidos.includes(archivo.type)) {
+        alert('Seleccioná una imagen JPG, PNG o WebP.');
+        event.target.value = '';
+        preview.style.display = 'none';
+        return;
+    }
+
+    if (archivo.size > 5 * 1024 * 1024) {
+        alert('La imagen no puede superar los 5 MB.');
+        event.target.value = '';
+        preview.style.display = 'none';
+        return;
+    }
+
+    imagenPreviewURL = URL.createObjectURL(archivo);
+
+    preview.src = imagenPreviewURL;
+    preview.style.display = 'block';
+}
+
+
 
 async function eliminarPublicacion(id) {
     if (!confirm('¿Estás seguro de que querés dar de baja esta chacra? Esta acción no se puede deshacer.')) return;

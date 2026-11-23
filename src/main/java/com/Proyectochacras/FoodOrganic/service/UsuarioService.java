@@ -1,6 +1,7 @@
 package com.Proyectochacras.FoodOrganic.service;
 
 import com.Proyectochacras.FoodOrganic.dto.UsuarioDTO;
+import com.Proyectochacras.FoodOrganic.models.Persona;
 import com.Proyectochacras.FoodOrganic.models.Rol;
 import com.Proyectochacras.FoodOrganic.models.Usuario;
 import com.Proyectochacras.FoodOrganic.repositories.UsuarioRepository;
@@ -20,21 +21,36 @@ public class UsuarioService {
     @Autowired
     private PasswordEncoder passwordEncode;
 
+    @Autowired
+    private com.Proyectochacras.FoodOrganic.repositories.PersonaRepository personaRepository;
+
     public Usuario saveUsuario(Usuario usuario) throws Exception {
+
         if (usuarioRepository.findByEmail(usuario.getEmail()).isPresent()) {
             throw new Exception("El correo electrónico " + usuario.getEmail() + " ya está registrado.");
         }
 
         usuario.setPassword(passwordEncode.encode(usuario.getPassword()));
 
-        // EVITAMOS NULLS: Si al registrarse no hay datos, inicializamos con strings vacíos
-        if (usuario.getNombreUsuario() == null) usuario.setNombreUsuario("Nuevo Usuario");
+        if (usuario.getNombreUsuario() == null || usuario.getNombreUsuario().isEmpty()) {
+            usuario.setNombreUsuario("Nuevo Usuario");
+        }
         if (usuario.getBio() == null) usuario.setBio("");
-        if (usuario.getFotoPerfil() == null) usuario.setFotoPerfil(""); // Opcional: ruta de avatar por defecto
+        if (usuario.getFotoPerfil() == null) usuario.setFotoPerfil("");
 
         if (usuario.getRole() == null) {
             usuario.setRole(Rol.USUARIO);
         }
+
+        Persona personaTemporal = new Persona();
+        personaTemporal.setNombre(usuario.getNombreUsuario());
+        personaTemporal.setApellido("Pendiente");
+        personaTemporal.setDni("PENDIENTE-" + System.currentTimeMillis()); // DNI temporal único
+        personaTemporal.setTelefono("Sin registrar");
+
+        personaRepository.save(personaTemporal);
+        usuario.setPersona(personaTemporal);
+
         return usuarioRepository.save(usuario);
     }
 
@@ -50,7 +66,6 @@ public class UsuarioService {
         Usuario user = usuarioRepository.findByEmail(email).orElse(null);
         if (user == null) return null;
 
-        // Mapeo seguro: Si fotoPerfil es null/vacío, enviamos el avatar por defecto al DTO
         String foto = (user.getFotoPerfil() != null && !user.getFotoPerfil().isEmpty())
                 ? user.getFotoPerfil() : "/imagenes/avatar-session.jpg";
 
@@ -83,11 +98,11 @@ public class UsuarioService {
     public void crearAdmin() {
         if (usuarioRepository.findByEmail("admin@admin.com").isEmpty()) {
             Usuario admin = new Usuario();
-            admin.setNombreUsuario("Administrador"); // Evitamos el NULL
+            admin.setNombreUsuario("Administrador");
             admin.setEmail("admin@admin.com");
             admin.setPassword(passwordEncode.encode("admin123"));
             admin.setRole(Rol.ADMINISTRADOR);
-            admin.setBio("Cuenta oficial de Organic Food"); // Evitamos el NULL
+            admin.setBio("Cuenta oficial de Organic Food");
             usuarioRepository.save(admin);
         }
     }

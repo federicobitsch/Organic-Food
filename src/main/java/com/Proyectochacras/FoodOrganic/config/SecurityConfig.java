@@ -41,14 +41,15 @@ public class SecurityConfig {
                         // 1. Archivos estáticos y multimedia
                         .requestMatchers("/css/**", "/js/**", "/imagenes/**", "/uploads/**", "/static/**").permitAll()
 
+
                         // 2. Rutas súper específicas y RESTRINGIDAS (Admin)
                         .requestMatchers("/blog/nuevo", "/blog/editar/**", "/blog/eliminar/**").hasRole("ADMINISTRADOR")
                         .requestMatchers("/admin/**", "/admin/blogs/**").hasRole("ADMINISTRADOR")
-
+                        .requestMatchers("/productor/**", "/mi-chacra/**").hasAnyRole("PRODUCTOR", "ADMINISTRADOR")
                         // 3. Rutas públicas generales
                         .requestMatchers("/", "/index", "/login", "/register",
                                 "/contactoSoporte", "/productosOrganicos", "/publicaciones",
-                                "/api/publicaciones/**", "/chacra/{id}").permitAll()
+                                "/api/publicaciones/**", "/chacra/{id}","/error","/ferias").permitAll()
 
                         // 4. Sección de blog pública (solo ver, porque lo de crear ya lo bloqueamos arriba)
                         .requestMatchers("/blog", "/blog/{id}", "/blog/detalle/**").permitAll()

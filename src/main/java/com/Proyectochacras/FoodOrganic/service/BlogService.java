@@ -11,6 +11,25 @@ import java.util.List;
 public class BlogService {
     @Autowired
     private BlogRepository blogRepository;
+    @Autowired
+    private HistorialAuditoriaService auditoriaService;
+
+    public void eliminarLogico(Long id, String emailAdmin) {
+        blogRepository.findById(id).ifPresent(blog -> {
+            // Tu lógica de borrado lógico actual (ej: blog.setActivo(false))
+            blog.setActivo(false);
+            blogRepository.save(blog);
+
+            // Registro en el historial
+            auditoriaService.registrarAccion(
+                    "MODIFICACION",
+                    "El administrador aplicó borrado lógico al blog: " + blog.getTitulo(),
+                    "Blog",
+                    blog.getId(),
+                    emailAdmin
+            );
+        });
+    }
 
     public List<Blog> listarTodos() {
         return blogRepository.findAll();

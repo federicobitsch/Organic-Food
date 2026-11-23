@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Auditoría - Admin Center</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/admin-dashboard.css">
+  <link rel="shortcut icon" href="/imagenes/logo-website.png" type="image/x-icon">
+</head>
+<body class="admin-body">
+
+<nav class="admin-navbar">
+  <div class="admin-brand">
+    <img src="/imagenes/logo-website.png" alt="Logo" class="admin-logo">
+    <span>Admin Center</span>
+  </div>
+  <div class="admin-nav-links">
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+    <a th:href="@{/admin/publicaciones}">Chacras</a>
+    <a th:href="@{/admin/certificaciones}">Certificaciones</a>
+    <a th:href="@{/admin/eventos}">Ferias</a>
+    <a th:href="@{/admin/auditoria}" style="color: #9eff58; font-weight: bold;">Auditoría</a>
+    <a th:href="@{/logout}" class="btn-logout-admin">Cerrar Sesión</a>
+  </div>
+</nav>
+
+<main class="admin-container">
+  <div class="admin-header">
+    <h1>Registro de Auditoría del Sistema</h1>
+    <p>Trazabilidad completa de las acciones críticas ejecutadas en la plataforma. Vista de solo lectura.</p>
+  </div>
+
+  <section class="admin-table-section">
+    <div class="section-title">
+      <h2>Movimientos Recientes</h2>
+    </div>
+    <div class="table-wrapper">
+      <table class="modern-table">
+        <thead>
+        <tr>
+          <th>ID Registro</th>
+          <th>Fecha y Hora</th>
+          <th>Acción</th>
+          <th>Módulo (Entidad)</th>
+          <th>Detalle Técnico</th>
+          <th>ID Usuario</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="registro : ${registros}">
+          <td class="td-id" th:text="'#' + ${registro.id}"></td>
+
+          <td class="td-bold" th:text="${#temporals.format(registro.fecha, 'dd/MM/yyyy HH:mm:ss')}"></td>
+
+          <td>
+            <span th:class="'badge badge-' + ${#strings.toLowerCase(registro.accion)}" th:text="${registro.accion}"></span>
+          </td>
+
+          <td th:text="${registro.entidad}"></td>
+
+          <td th:text="${registro.detalle}"></td>
+
+          <td class="td-id" th:text="${registro.usuarioId != null ? 'User ID: ' + registro.usuarioId : 'Sistema'}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(registros)}">
+          <td colspan="6" style="text-align: center; color: #666; padding: 20px;">
+            No se han registrado movimientos en el sistema.
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

@@ -1,266 +1,698 @@
-/* =========================================
-   VARIABLES Y ESTILOS BASE
-   ========================================= */
-:root {
-    --verde-principal: #1b4332; /* Verde más elegante y oscuro */
-    --verde-medio: #2d6a4f;
-    --verde-claro: #d8f3dc;
+
+/* ================================================
+   ORGANIC FOOD 2026
+   PÁGINA PRODUCTOS ORGÁNICOS
+   ================================================ */
+
+/* VARIABLES EXCLUSIVAS DE ESTA PÁGINA */
+
+.organic-page {
+    --verde-principal: #1b4332;
+    --verde-medio: #2e8b57;
+    --verde-acento: #4caf50;
+    --verde-suave: #eef7f2;
+    --verde-profundo: #143326;
+
+    --texto-titulo: #14261d;
+    --texto-cuerpo: #334155;
+    --texto-secundario: #64748b;
+
     --blanco: #ffffff;
-    --gris-fondo: #f8f9fa;
-    --gris-texto: #2b2b2b;
-    --sombra-suave: 0 10px 30px rgba(0,0,0,0.05);
-    --sombra-fuerte: 0 15px 35px rgba(0,0,0,0.1);
-}
+    --gris-fondo: #f8faf9;
+    --gris-borde: #dce8e0;
 
-body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background-color: var(--gris-fondo);
-    margin: 0;
-    color: var(--gris-texto);
-    line-height: 1.6;
-}
+    --fuente-titulos: 'Outfit', sans-serif;
+    --fuente-cuerpo: 'Plus Jakarta Sans', sans-serif;
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-/* ==================================================
-   HERO SECTION (Cabecera inmersiva)
-   ================================================== */
-.hero-organico {
-    background: linear-gradient(135deg, rgba(27, 67, 50, 0.9), rgba(45, 106, 79, 0.8)), url('/imagenes/cultivo.jpg') center/cover;
-    color: var(--blanco);
-    padding: 80px 20px;
-    text-align: center;
-    border-bottom: 5px solid var(--verde-claro);
-}
-
-.hero-content h1 {
-    font-size: 3rem;
-    margin-bottom: 15px;
-    font-weight: 700;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-}
-
-.hero-content p {
-    font-size: 1.2rem;
-    max-width: 700px;
-    margin: 0 auto;
-    opacity: 0.95;
-}
-
-/* =========================================
-   TITULOS Y CABECERAS DE SECCIÓN
-   ========================================= */
-.section-header {
-    text-align: center;
-    margin-bottom: 50px;
-    padding-top: 60px;
-}
-
-.section-header h2 {
-    color: var(--verde-principal);
-    font-size: 2.2rem;
-    margin-bottom: 15px;
-    font-weight: 700;
-}
-
-.subtitle {
-    color: #555;
-    max-width: 700px;
-    margin: 0 auto;
-    font-size: 1.1rem;
-}
-
-/* =========================================
-   GRILLA DE BENEFICIOS MÉDICOS
-   ========================================= */
-.benefits-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-    margin-bottom: 60px;
-}
-
-.benefit-card-pro {
-    background: var(--blanco);
-    padding: 40px 30px;
-    border-radius: 16px;
-    text-align: center;
-    box-shadow: var(--sombra-suave);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border-top: 5px solid var(--verde-claro);
-}
-
-.benefit-card-pro:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--sombra-fuerte);
-    border-top-color: var(--verde-medio);
-}
-
-.icon-circle {
-    font-size: 3.5rem;
-    margin-bottom: 15px;
-}
-
-.benefit-card-pro h3 {
-    color: var(--verde-principal);
-    font-size: 1.4rem;
-    margin-bottom: 15px;
-}
-
-.benefit-card-pro p {
-    color: #555;
-    font-size: 1rem;
-}
-
-/* =========================================
-   CITA MÉDICA
-   ========================================= */
-.medical-quote {
-    background: linear-gradient(135deg, var(--verde-principal), var(--verde-medio));
-    color: var(--blanco);
-    padding: 40px 50px;
-    border-radius: 16px;
-    text-align: center;
-    box-shadow: var(--sombra-suave);
-    margin-bottom: 60px;
-}
-
-blockquote {
-    font-size: 1.5rem;
-    font-style: italic;
-    margin: 0 0 15px 0;
-    line-height: 1.5;
-    font-weight: 300;
-}
-
-cite {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--verde-claro);
-}
-
-/* =========================================
-   IMPACTO AMBIENTAL
-   ========================================= */
-.environmental-impact {
-    background-color: var(--blanco);
-    padding-bottom: 60px;
-}
-
-.impact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 40px;
-}
-
-.impact-item {
-    text-align: center;
-    padding: 20px;
-}
-
-.impact-img {
-    width: 140px;
-    height: 140px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin-bottom: 20px;
-    box-shadow: 0 8px 20px rgba(45, 106, 79, 0.2);
-    border: 4px solid var(--verde-claro);
-    transition: transform 0.3s ease;
-}
-
-.impact-item:hover .impact-img {
-    transform: scale(1.05);
-}
-
-.impact-item h4 {
-    color: var(--verde-principal);
-    font-size: 1.3rem;
-    margin-bottom: 10px;
-}
-
-.impact-item p {
-    color: #555;
-    font-size: 1rem;
-}
-
-/* =========================================
-   TABLA COMPARATIVA
-   ========================================= */
-.comparison-section {
-    padding-bottom: 80px;
-}
-
-.table-container {
-    overflow-x: auto;
-    background: var(--blanco);
-    border-radius: 16px;
-    box-shadow: var(--sombra-suave);
-}
-
-.comparison-table {
     width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-}
-
-.comparison-table th {
-    background-color: var(--verde-principal);
-    color: white;
-    padding: 20px;
-    font-size: 1.1rem;
-}
-
-.comparison-table .highlight-col {
-    background-color: rgba(216, 243, 220, 0.3); /* Resalta la columna de orgánico */
-}
-
-.comparison-table th.highlight-col {
-    background-color: var(--verde-medio);
-}
-
-.comparison-table td {
-    padding: 18px 20px;
-    border-bottom: 1px solid #eee;
-    font-size: 1.05rem;
-    color: #444;
-}
-
-.comparison-table tr:last-child td {
-    border-bottom: none;
-}
-
-.comparison-table tr:hover td {
-    background-color: #f8fff9;
-}
-
-/* =========================================
-   QUICK FACTS
-   ========================================= */
-.quick-facts {
-    padding-bottom: 60px;
-}
-
-.facts-wrapper {
-    background: var(--verde-claro);
-    border-left: 6px solid var(--verde-principal);
-    padding: 30px 40px;
-    border-radius: 0 16px 16px 0;
-    box-shadow: var(--sombra-suave);
-}
-
-.fact-box h4 {
-    color: var(--verde-principal);
-    font-size: 1.4rem;
-    margin: 0 0 10px 0;
-}
-
-.fact-box p {
-    color: var(--verde-principal);
-    font-size: 1.1rem;
+    max-width: 100%;
     margin: 0;
+    padding: 0;
+    background: var(--gris-fondo);
+    color: var(--texto-cuerpo);
+    font-family: var(--fuente-cuerpo);
+    line-height: 1.65;
+    overflow-x: clip;
+}
+
+/* REGLAS GENERALES LIMITADAS A LA PÁGINA */
+
+.organic-page,
+.organic-page *,
+.organic-page *::before,
+.organic-page *::after {
+    box-sizing: border-box;
+}
+
+.organic-page .organic-container {
+    width: calc(100% - 48px);
+    max-width: 1160px;
+    margin: 0 auto;
+    min-width: 0;
+}
+
+.organic-page h2,
+.organic-page h3,
+.organic-page h4 {
+    font-family: var(--fuente-titulos);
+    color: var(--texto-titulo);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin-top: 0;
+}
+
+.organic-page p {
+    margin-top: 0;
+}
+
+.organic-page a {
+    text-decoration: none;
+}
+
+.organic-page a:focus-visible,
+.organic-page summary:focus-visible {
+    outline: 3px solid #80cfa2;
+    outline-offset: 4px;
+}
+
+/* ================================================
+   HERO PRINCIPAL
+   ================================================ */
+
+.organic-page .organic-hero {
+    width: 100%;
+    margin: 0;
+    padding: 85px 0;
+    background: linear-gradient(
+            115deg,
+            #163b2b 0%,
+            #235c40 100%
+    );
+    color: var(--blanco);
+}
+
+.organic-page .organic-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 55px;
+    align-items: center;
+}
+
+.organic-page .organic-hero-content {
+    min-width: 0;
+}
+
+.organic-page .organic-label {
+    display: inline-block;
+    margin-bottom: 14px;
+
+    color: #287b50;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1.5;
+}
+
+.organic-page .organic-label-light {
+    color: #bce7ce;
+}
+
+/* TÍTULO H1 CORREGIDO */
+
+.organic-page .organic-main-title {
+    all: unset;
+
+    display: block;
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0 0 22px;
+    padding: 0;
+
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+
+    color: #ffffff;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(2.4rem, 4.8vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    text-align: left;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.organic-page .organic-hero-description {
+    max-width: 600px;
+    margin: 0;
+
+    color: #e2eee7;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.85;
+}
+
+/* BOTONES DEL HERO */
+
+.organic-page .organic-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.organic-page .organic-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+    min-height: 47px;
+    padding: 12px 24px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.93rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.organic-page .organic-btn-white {
+    background: #ffffff;
+    color: #1b4332;
+}
+
+.organic-page .organic-btn-white:hover {
+    background: #eaf5ee;
+    color: #1b4332;
+}
+
+.organic-page .organic-hero-link {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.7);
+    padding-bottom: 3px;
+}
+
+.organic-page .organic-hero-link:hover {
+    color: #d6f3df;
+}
+
+/* PANEL DERECHO DEL HERO */
+
+.organic-page .organic-hero-panel {
+    min-width: 0;
+    padding: 30px;
+
+    background: rgba(255,255,255,0.075);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+}
+
+.organic-page .organic-hero-panel h2 {
+    margin: 0 0 15px;
+
+    color: #ffffff;
+    font-size: 1.65rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.organic-page .organic-hero-panel p {
+    margin: 0;
+
+    color: #e2eee7;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.organic-page .organic-hero-divider {
+    height: 1px;
+    margin: 25px 0;
+    background: rgba(255,255,255,0.2);
+}
+
+.organic-page .organic-hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.organic-page .organic-hero-features span {
+    padding: 7px 11px;
+
+    color: #e8f8ed;
+    font-size: 0.8rem;
+    font-weight: 500;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 7px;
+}
+
+/* ================================================
+   SECCIONES GENERALES
+   ================================================ */
+
+.organic-page .organic-section {
+    padding: 85px 0;
+}
+
+.organic-page .organic-section-soft {
+    background: #eff6f1;
+    border-top: 1px solid #e3eee6;
+    border-bottom: 1px solid #e3eee6;
+}
+
+.organic-page .organic-section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+    align-items: end;
+    gap: 45px;
+    margin-bottom: 36px;
+}
+
+.organic-page .organic-section-heading > div {
+    min-width: 0;
+}
+
+.organic-page .organic-section-heading h2 {
+    max-width: 720px;
+    margin: 0;
+
+    font-size: clamp(1.8rem, 3vw, 2.45rem);
+    font-weight: 700;
+}
+
+.organic-page .organic-section-heading > p {
+    margin: 0;
+
+    color: var(--texto-secundario);
+    font-size: 0.96rem;
+    line-height: 1.8;
+}
+
+/* ================================================
+   CARDS INFORMATIVAS
+   ================================================ */
+
+.organic-page .organic-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.organic-page .organic-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 290px;
+
+    padding: 32px;
+
+    background: #ffffff;
+    border: 1px solid var(--gris-borde);
+    border-radius: 15px;
+
+    box-shadow: 0 6px 25px rgba(27,67,50,0.045);
+}
+
+.organic-page .organic-card-number {
+    display: inline-block;
+    align-self: flex-start;
+
+    margin-bottom: 28px;
+
+    color: #2e8b57;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.organic-page .organic-card h3 {
+    margin: 0 0 14px;
+
+    color: var(--texto-titulo);
+    font-size: 1.36rem;
+    font-weight: 700;
+}
+
+.organic-page .organic-card p {
+    margin: 0;
+
+    color: var(--texto-cuerpo);
+    font-size: 0.93rem;
+    line-height: 1.8;
+}
+
+.organic-page .organic-card-footer {
+    display: block;
+    margin-top: auto;
+    padding-top: 27px;
+
+    color: #28764c;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* CARDS DE PRODUCCIÓN LOCAL */
+
+.organic-page .organic-card-soft {
+    min-height: 255px;
+    background: #f3f8f4;
+}
+
+/* ================================================
+   SECCIÓN CERTIFICACIÓN
+   ================================================ */
+
+.organic-page .organic-info-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+    gap: 65px;
+}
+
+.organic-page .organic-info-content {
+    min-width: 0;
+}
+
+.organic-page .organic-info-content h2 {
+    margin: 0 0 24px;
+
+    font-size: clamp(1.8rem, 3vw, 2.45rem);
+    font-weight: 700;
+}
+
+.organic-page .organic-info-content p {
+    margin-bottom: 18px;
+
+    color: var(--texto-cuerpo);
+    font-size: 0.97rem;
+    line-height: 1.85;
+}
+
+.organic-page .organic-inline-link {
+    display: inline-block;
+    margin-top: 9px;
+    padding-bottom: 4px;
+
+    color: #176d41;
+    font-size: 0.93rem;
+    font-weight: 700;
+    border-bottom: 1px solid #176d41;
+}
+
+.organic-page .organic-inline-link:hover {
+    color: #0f4c2b;
+}
+
+/* PANEL DE VERIFICACIÓN */
+
+.organic-page .organic-check-panel {
+    min-width: 0;
+    padding: 32px;
+
+    background: #ffffff;
+    border: 1px solid var(--gris-borde);
+    border-radius: 16px;
+
+    box-shadow: 0 6px 25px rgba(27,67,50,0.04);
+}
+
+.organic-page .organic-check-panel h3 {
+    margin: 0 0 18px;
+
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.organic-page .organic-check-item {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 14px;
+
+    padding: 20px 0;
+    border-bottom: 1px solid #e8eee9;
+}
+
+.organic-page .organic-check-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.organic-page .organic-check-number {
+    color: #2e8b57;
+    font-size: 0.83rem;
+    font-weight: 700;
+}
+
+.organic-page .organic-check-item h4 {
+    margin: 0 0 7px;
+    font-size: 1.08rem;
+    font-weight: 700;
+}
+
+.organic-page .organic-check-item p {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    line-height: 1.75;
+}
+
+/* ================================================
+   PREGUNTAS FRECUENTES
+   ================================================ */
+
+.organic-page .organic-faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: 70px;
+}
+
+.organic-page .organic-faq-title {
+    margin: 0 0 20px;
+
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+}
+
+.organic-page .organic-faq-description {
+    max-width: 360px;
+    color: var(--texto-secundario);
+    line-height: 1.8;
+}
+
+.organic-page .organic-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+}
+
+.organic-page .organic-faq-item {
+    min-width: 0;
+    padding: 20px 24px;
+
+    background: #ffffff;
+    border: 1px solid var(--gris-borde);
+    border-radius: 12px;
+}
+
+.organic-page .organic-faq-item summary {
+    display: list-item;
+    padding-right: 8px;
+
+    color: var(--texto-titulo);
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.5;
+
+    cursor: pointer;
+}
+
+.organic-page .organic-faq-item summary::marker {
+    color: #2e8b57;
+}
+
+.organic-page .organic-faq-item p {
+    margin: 15px 0 0;
+
+    color: var(--texto-cuerpo);
+    font-size: 0.93rem;
+    line-height: 1.8;
+}
+
+/* ================================================
+   SECCIÓN FINAL
+   ================================================ */
+
+.organic-page .organic-cta {
+    padding: 65px 0;
+    background: #194532;
+    color: #ffffff;
+}
+
+.organic-page .organic-cta-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+}
+
+.organic-page .organic-cta-content > div:first-child {
+    min-width: 0;
+}
+
+.organic-page .organic-cta h2 {
+    margin: 0 0 14px;
+
+    color: #ffffff;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 700;
+}
+
+.organic-page .organic-cta p {
+    max-width: 620px;
+    margin: 0;
+
+    color: #d9eae0;
+    font-size: 0.96rem;
+    line-height: 1.8;
+}
+
+.organic-page .organic-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    flex-shrink: 0;
+}
+
+/* ================================================
+   RESPONSIVE - TABLETS
+   ================================================ */
+
+@media (max-width: 950px) {
+
+    .organic-page .organic-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+    }
+
+    .organic-page .organic-hero-panel {
+        max-width: 650px;
+    }
+
+    .organic-page .organic-section-heading {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .organic-page .organic-info-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .organic-page .organic-faq-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .organic-page .organic-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .organic-page .organic-cta-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+/* ================================================
+   RESPONSIVE - CELULARES
+   ================================================ */
+
+@media (max-width: 620px) {
+
+    .organic-page .organic-container {
+        width: calc(100% - 32px);
+    }
+
+    .organic-page .organic-hero {
+        padding: 55px 0;
+    }
+
+    .organic-page .organic-main-title {
+        font-size: clamp(2rem, 9vw, 3rem);
+        line-height: 1.12;
+        letter-spacing: -0.035em;
+    }
+
+    .organic-page .organic-hero-description {
+        font-size: 0.98rem;
+        line-height: 1.75;
+    }
+
+    .organic-page .organic-hero-panel {
+        padding: 23px;
+    }
+
+    .organic-page .organic-hero-panel h2 {
+        font-size: 1.4rem;
+    }
+
+    .organic-page .organic-section {
+        padding: 55px 0;
+    }
+
+    .organic-page .organic-section-heading h2,
+    .organic-page .organic-info-content h2,
+    .organic-page .organic-faq-title {
+        font-size: clamp(1.65rem, 7vw, 2.1rem);
+    }
+
+    .organic-page .organic-cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .organic-page .organic-card {
+        min-height: 0;
+        padding: 26px;
+    }
+
+    .organic-page .organic-card-number {
+        margin-bottom: 20px;
+    }
+
+    .organic-page .organic-check-panel {
+        padding: 25px;
+    }
+
+    .organic-page .organic-faq-item {
+        padding: 18px;
+    }
+
+    .organic-page .organic-hero-actions,
+    .organic-page .organic-cta-actions {
+        gap: 17px;
+    }
+
+    .organic-page .organic-cta {
+        padding: 55px 0;
+    }
+
 }

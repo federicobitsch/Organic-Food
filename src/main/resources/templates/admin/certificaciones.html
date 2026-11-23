@@ -17,82 +17,169 @@
     <span>Admin Center</span>
   </div>
   <div class="admin-nav-links">
-    <a th:href="@{/admin/dashboard}">📊 Dashboard</a>
-    <a th:href="@{/admin/publicaciones}">🚜 Chacras</a>
-    <a th:href="@{/admin/certificaciones}" style="color: #9eff58;">🏅 Certificaciones</a>
+    <a th:href="@{/admin/dashboard}">Dashboard</a>
+    <a th:href="@{/admin/publicaciones}">Chacras</a>
+    <a th:href="@{/admin/certificaciones}" style="color: #9eff58;">Certificaciones</a>
+    <a th:href="@{/admin/eventos}">Ferias</a>
+    <a th:href="@{/admin/blogs}">Blogs</a>
+    <a th:href="@{/admin/auditoria}">Auditoría</a>
     <a th:href="@{/logout}" class="btn-logout-admin">Cerrar Sesión</a>
   </div>
 </nav>
 
 <main class="admin-container">
   <div class="admin-header">
-    <h1>Catálogo de Certificaciones</h1>
-    <p>Administrá los sellos oficiales que los productores podrán asignar a sus chacras.</p>
+    <h1>Catálogo y Otorgamiento de Certificaciones</h1>
+    <p>Administrá los sellos oficiales y asignalos a las chacras verificadas.</p>
+  </div>
+
+  <!-- MENSAJES DE CONFIRMACIÓN / ERROR -->
+  <div th:if="${mensajeExito}" style="background-color: #d4edda; color: #155724; padding: 12px 18px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #c3e6cb;">
+    <strong th:text="${mensajeExito}"></strong>
+  </div>
+  <div th:if="${mensajeError}" style="background-color: #f8d7da; color: #721c24; padding: 12px 18px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #f5c6cb;">
+    <strong th:text="${mensajeError}"></strong>
   </div>
 
   <div class="admin-grid-layout">
 
-    <!-- COLUMNA IZQUIERDA: FORMULARIO -->
-    <section class="admin-form-section">
-      <div class="section-title">
-        <h2>➕ Nuevo Sello Oficial</h2>
-      </div>
-      <form th:action="@{/admin/certificaciones/guardar}" th:object="${nuevaCertificacion}" method="post" class="admin-form">
+    <!-- COLUMNA IZQUIERDA: FORMULARIOS -->
+    <div style="display: flex; flex-direction: column; gap: 25px;">
 
-        <div class="form-group">
-          <label for="nombreCert">Nombre de la Certificación / Sello</label>
-          <input type="text" id="nombreCert" th:field="*{nombreCert}" class="form-control" placeholder="Ej: Orgánico Nacional" required>
+      <!-- 1. CREAR SELLO -->
+      <section class="admin-form-section">
+        <div class="section-title">
+          <h2>➕ Nuevo Sello Oficial</h2>
         </div>
+        <form th:action="@{/admin/certificaciones/guardar}" th:object="${nuevaCertificacion}" method="post" class="admin-form">
+          <div class="form-group">
+            <label for="nombreCert">Nombre de la Certificación / Sello</label>
+            <input type="text" id="nombreCert" th:field="*{nombreCert}" class="form-control" placeholder="Ej: Orgánico Nacional" required>
+          </div>
 
-        <div class="form-group">
-          <label for="entidadEmisora">Entidad que lo emite</label>
-          <input type="text" id="entidadEmisora" th:field="*{entidadEmisora}" class="form-control" placeholder="Ej: SENASA" required>
+          <div class="form-group">
+            <label for="entidadEmisora">Entidad que lo emite</label>
+            <input type="text" id="entidadEmisora" th:field="*{entidadEmisora}" class="form-control" placeholder="Ej: SENASA" required>
+          </div>
+
+          <button type="submit" class="btn-admin btn-block">Guardar Certificación</button>
+        </form>
+      </section>
+
+      <!-- 2. OTORGAR SELLO A UNA CHACRA -->
+      <section class="admin-form-section">
+        <div class="section-title">
+          <h2>🏅 Otorgar Sello a Chacra</h2>
         </div>
+        <form th:action="@{/admin/certificaciones/asignar}" method="post" class="admin-form">
+          <div class="form-group">
+            <label for="chacraId">Chacra Destino</label>
+            <select id="chacraId" name="chacraId" class="form-control" required>
+              <option value="">-- Seleccionar Chacra --</option>
+              <option th:each="c : ${chacras}" th:value="${c.id}" th:text="${c.nombre}"></option>
+            </select>
+          </div>
 
-        <button type="submit" class="btn-admin btn-block">Guardar Certificación</button>
-      </form>
-    </section>
+          <div class="form-group">
+            <label for="certificacionId">Certificación Oficial</label>
+            <select id="certificacionId" name="certificacionId" class="form-control" required>
+              <option value="">-- Seleccionar Sello --</option>
+              <option th:each="cert : ${certificaciones}"
+                      th:value="${cert.id}"
+                      th:text="${cert.nombreCert} + ' (' + ${cert.entidadEmisora} + ')'"></option>
+            </select>
+          </div>
 
-    <!-- COLUMNA DERECHA: TABLA -->
-    <section class="admin-table-section">
-      <div class="section-title">
-        <h2>🏅 Certificaciones Activas</h2>
-      </div>
-      <div class="table-wrapper">
-        <table class="modern-table">
-          <thead>
-          <tr>
-            <th>ID</th>
-            <th>Sello Oficial</th>
-            <th>Entidad Emisora</th>
-            <th>Acciones</th>
-          </tr>
-          </thead>
-          <tbody>
-          <!-- Iteramos sobre la lista que nos manda el Controller -->
-          <tr th:each="cert : ${certificaciones}">
-            <td class="td-id" th:text="'#' + ${cert.id}"></td>
-            <td class="td-bold" th:text="${cert.nombreCert}"></td>
-            <td th:text="${cert.entidadEmisora}"></td>
-            <td>
-              <!-- Botón de eliminar con confirmación de JS -->
-              <a th:href="@{/admin/certificaciones/eliminar/{id}(id=${cert.id})}"
-                 class="btn-delete-sm"
-                 onclick="return confirm('¿Estás seguro de eliminar esta certificación? Esto afectará a las chacras que la tengan asignada.');">
-                Eliminar
-              </a>
-            </td>
-          </tr>
-          <!-- Mensaje si no hay registros -->
-          <tr th:if="${#lists.isEmpty(certificaciones)}">
-            <td colspan="4" style="text-align: center; color: #666; padding: 20px;">
-              Todavía no hay certificaciones cargadas en el sistema.
-            </td>
-          </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+          <div class="form-group">
+            <label for="numeroCertificado">N° de Certificado (Opcional)</label>
+            <input type="text" id="numeroCertificado" name="numeroCertificado" class="form-control" placeholder="Ej: CERT-TDF-2026-01">
+          </div>
+
+          <div class="form-group">
+            <label for="fechaVencimiento">Fecha de Vencimiento (Opcional)</label>
+            <input type="date" id="fechaVencimiento" name="fechaVencimiento" class="form-control">
+          </div>
+
+          <button type="submit" class="btn-admin btn-block" style="background-color: #1b4332;">Otorgar Sello Oficial</button>
+        </form>
+      </section>
+
+    </div>
+
+    <!-- COLUMNA DERECHA: TABLAS -->
+    <div style="display: flex; flex-direction: column; gap: 25px;">
+
+      <!-- TABLA 1: CATÁLOGO DE SELLOS -->
+      <section class="admin-table-section">
+        <div class="section-title">
+          <h2>Certificaciones Activas</h2>
+        </div>
+        <div class="table-wrapper">
+          <table class="modern-table">
+            <thead>
+            <tr>
+              <th>ID</th>
+              <th>Sello Oficial</th>
+              <th>Entidad Emisora</th>
+              <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="cert : ${certificaciones}">
+              <td class="td-id" th:text="'#' + ${cert.id}"></td>
+              <td class="td-bold" th:text="${cert.nombreCert}"></td>
+              <td th:text="${cert.entidadEmisora}"></td>
+              <td>
+                <a th:href="@{/admin/certificaciones/eliminar/{id}(id=${cert.id})}"
+                   class="btn-delete-sm"
+                   onclick="return confirm('¿Estás seguro de eliminar esta certificación?');">
+                  Eliminar
+                </a>
+              </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(certificaciones)}">
+              <td colspan="4" style="text-align: center; color: #666; padding: 20px;">
+                Todavía no hay certificaciones cargadas en el sistema.
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TABLA 2: SELLOS OTORGADOS A CHACRAS -->
+      <section class="admin-table-section">
+        <div class="section-title">
+          <h2>Sellos Otorgados a Chacras</h2>
+        </div>
+        <div class="table-wrapper">
+          <table class="modern-table">
+            <thead>
+            <tr>
+              <th>Chacra</th>
+              <th>Sello Otorgado</th>
+              <th>N° Certificado</th>
+              <th>Vencimiento</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="asig : ${asignaciones}">
+              <td class="td-bold" th:text="${asig.chacra.nombre}"></td>
+              <td th:text="${asig.certificacion.nombreCert}"></td>
+              <td th:text="${asig.numeroCertificado}"></td>
+              <td th:text="${asig.fechaVencimiento}"></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(asignaciones)}">
+              <td colspan="4" style="text-align: center; color: #666; padding: 20px;">
+                Aún no se han otorgado sellos a ninguna chacra.
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
 
   </div>
 </main>

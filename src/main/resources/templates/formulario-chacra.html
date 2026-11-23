@@ -1,0 +1,24 @@
+<div class="form-group" style="margin-top: 20px;">
+    <label style="font-weight: bold; color: #1b4332; display: block; margin-bottom: 10px;">
+        Certificaciones y Sellos Oficiales
+    </label>
+
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 6px; border: 1px solid #ced4da;">
+        <!-- Iteramos sobre todas las certificaciones disponibles en el sistema -->
+        <div th:each="cert : ${todasLasCertificaciones}" style="margin-bottom: 8px;">
+            <input type="checkbox"
+                   th:field="*{certificaciones}"
+                   th:value="${cert.id}"
+                   style="margin-right: 8px;">
+            <label th:for="${#ids.prev('certificaciones')}"
+                   th:text="${cert.nombreCert} + ' (Emitido por: ' + ${cert.entidadEmisora} + ')'"
+                   style="color: #495057;">
+            </label>
+        </div>
+
+        <!-- Mensaje por si el Admin aún no creó certificaciones -->
+        <div th:if="${#lists.isEmpty(todasLasCertificaciones)}" style="color: #6c757d; font-size: 0.9rem;">
+            No hay certificaciones oficiales disponibles en este momento.
+        </div>
+    </div>
+</div>

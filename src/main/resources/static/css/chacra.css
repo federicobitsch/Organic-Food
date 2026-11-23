@@ -38,12 +38,23 @@ body {
     text-align: center;
 }
 
+.btn-login {
+    background-color: #2e8b57;
+    color: white !important;
+    padding: 8px 14px;
+    border-radius: 6px;
+}
+
+.btn-login:hover {
+    background-color: #256f46;
+}
+
 .hero-section h1 {
     margin: 0;
     font-size: 2.5rem;
 }
 
-h2,{
+h2{
     display:flex;
     justify-content:center;
     align-items:center;
@@ -165,4 +176,123 @@ h2,{
     height: 1px;
     background: #ddd;
     margin: 60px 0;
+}
+
+/* =========================================
+   CARDA INCENTIVO PRODUCTOR (Marketplace Formal)
+   ========================================= */
+.cta-productor-card {
+    max-width: 900px !important;
+    margin: 40px auto 60px auto !important;
+    padding: 0 20px;
+}
+
+.cta-productor-content {
+    background: linear-gradient(135deg, #1b4332 0%, #2e8b57 100%);
+    border-radius: 16px;
+    padding: 35px 40px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 12px 30px rgba(27, 67, 50, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto decorativo orgánico de fondo */
+.cta-productor-content::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    bottom: -40px;
+    width: 180px;
+    height: 180px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cta-icon-wrapper {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 16px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cta-text-wrapper {
+    flex-grow: 1;
+    color: var(--blanco);
+}
+
+.badge-oficial {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+}
+
+.cta-text-wrapper h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.cta-text-wrapper p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #e0f2f1;
+    line-height: 1.4;
+}
+
+.cta-action {
+    flex-shrink: 0;
+}
+
+.btn-cta-productor {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #ffffff;
+    color: #1b4332 !important;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 14px 24px;
+    border-radius: 10px;
+    text-decoration: none !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: all 0.25s ease-in-out;
+}
+
+.btn-cta-productor:hover {
+    background-color: #f0f4f0;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+}
+
+/* Responsivo para celulares */
+@media (max-width: 768px) {
+    .cta-productor-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+    }
+    .cta-action {
+        width: 100%;
+    }
+    .btn-cta-productor {
+        width: 100%;
+        justify-content: center;
+    }
 }

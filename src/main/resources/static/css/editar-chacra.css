@@ -1,0 +1,408 @@
+
+/* ============================================
+   ORGANIC FOOD 2026
+   EDITAR PUBLICACIÓN - ADMINISTRADOR
+   ============================================ */
+
+.editar-publicacion-admin {
+    --admin-verde: #1b4332;
+    --admin-verde-medio: #2e8b57;
+    --admin-verde-hover: #143326;
+    --admin-verde-suave: #eef7f2;
+    --admin-texto: #334155;
+    --admin-titulo: #163b2b;
+    --admin-borde: #dce5df;
+    --admin-fondo: #f5f8f6;
+
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--admin-fondo);
+    color: var(--admin-texto);
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* BOX SIZING */
+
+.editar-publicacion-admin *,
+.editar-publicacion-admin *::before,
+.editar-publicacion-admin *::after {
+    box-sizing: border-box;
+}
+
+/* ============================================
+   NAVBAR ADMINISTRADOR
+   ============================================ */
+
+.editar-publicacion-admin > .admin-nav {
+    order: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    width: 100%;
+    min-height: 76px;
+    margin: 0;
+    padding: 15px 5%;
+
+    background-color: var(--admin-verde);
+    border-bottom: 3px solid var(--admin-verde-medio);
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.06);
+}
+
+/* TÍTULO DEL NAVBAR */
+
+.editar-publicacion-admin .admin-nav > h1 {
+    display: block;
+    width: auto;
+    height: auto;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+    text-align: left;
+}
+
+/* ENLACES */
+
+.editar-publicacion-admin .admin-nav .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.editar-publicacion-admin .admin-nav .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 8px 0;
+
+    background: transparent;
+    border: none;
+
+    color: #edf7f0;
+    font-size: 0.93rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.editar-publicacion-admin .admin-nav .nav-links a:hover {
+    color: #a7e5bb;
+}
+
+/* CERRAR SESIÓN */
+
+.editar-publicacion-admin .admin-nav .nav-links a:last-child {
+    padding: 8px 17px;
+
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.55);
+    border-radius: 8px;
+}
+
+.editar-publicacion-admin .admin-nav .nav-links a:last-child:hover {
+    background: rgba(255,255,255,0.1);
+    color: #ffffff;
+}
+
+/* ============================================
+   TÍTULO PRINCIPAL
+   ============================================ */
+
+.editar-publicacion-admin > h1 {
+    order: 1;
+
+    display: block;
+    width: calc(100% - 40px);
+    max-width: 1100px;
+    height: auto;
+    min-height: 0;
+
+    margin: 48px auto 30px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    color: var(--admin-titulo);
+    font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+    text-align: center;
+}
+
+/* ============================================
+   FORMULARIO PRINCIPAL
+   ============================================ */
+
+.editar-publicacion-admin > form {
+    order: 2;
+
+    display: block;
+    width: calc(100% - 40px);
+    max-width: 750px;
+
+    margin: 0 auto 65px;
+    padding: 42px 45px;
+
+    background-color: #ffffff;
+    border: 1px solid var(--admin-borde);
+    border-top: 4px solid var(--admin-verde-medio);
+    border-radius: 16px;
+
+    box-shadow:
+            0 12px 35px rgba(27, 67, 50, 0.06);
+}
+
+/* OCULTAR LOS BR DEL HTML ORIGINAL */
+
+.editar-publicacion-admin > form > br {
+    display: none;
+}
+
+/* ============================================
+   LABELS DEL FORMULARIO
+   ============================================ */
+
+.editar-publicacion-admin > form > label {
+    display: block;
+
+    margin-top: 25px;
+    margin-bottom: 9px;
+
+    color: var(--admin-titulo);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.editar-publicacion-admin > form > label:first-child {
+    margin-top: 0;
+}
+
+/* ============================================
+   INPUTS, TEXTAREA Y SELECT
+   ============================================ */
+
+.editar-publicacion-admin > form > input[type="text"],
+.editar-publicacion-admin > form > textarea,
+.editar-publicacion-admin > form > select {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 13px 16px;
+
+    background-color: #ffffff;
+    border: 1px solid #cbd5d1;
+    border-radius: 9px;
+
+    color: var(--admin-texto);
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 400;
+    line-height: 1.5;
+
+    outline: none;
+    box-shadow: none;
+
+    transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+}
+
+/* INPUTS */
+
+.editar-publicacion-admin > form > input[type="text"] {
+    min-height: 49px;
+}
+
+/* TEXTAREA */
+
+.editar-publicacion-admin > form > textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* SELECT */
+
+.editar-publicacion-admin > form > select {
+    min-height: 49px;
+    cursor: pointer;
+}
+
+/* ESTADO FOCUS */
+
+.editar-publicacion-admin > form > input:focus,
+.editar-publicacion-admin > form > textarea:focus,
+.editar-publicacion-admin > form > select:focus {
+    border-color: var(--admin-verde-medio);
+    box-shadow: 0 0 0 3px rgba(46,139,87,0.12);
+}
+
+/* HOVER DE CAMPOS */
+
+.editar-publicacion-admin > form > input:hover,
+.editar-publicacion-admin > form > textarea:hover,
+.editar-publicacion-admin > form > select:hover {
+    border-color: #91b8a0;
+}
+
+/* ============================================
+   BOTÓN GUARDAR
+   ============================================ */
+
+.editar-publicacion-admin > form > button[type="submit"] {
+    display: block;
+    width: 100%;
+    min-height: 51px;
+
+    margin: 35px 0 0;
+    padding: 13px 25px;
+
+    background-color: var(--admin-verde);
+    border: 1px solid var(--admin-verde);
+    border-radius: 9px;
+
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    transition:
+            background-color 0.2s ease,
+            box-shadow 0.2s ease;
+}
+
+.editar-publicacion-admin > form > button[type="submit"]:hover {
+    background-color: var(--admin-verde-hover);
+    box-shadow: 0 5px 12px rgba(27,67,50,0.15);
+}
+
+.editar-publicacion-admin > form > button[type="submit"]:focus-visible {
+    outline: 3px solid #7dcf9c;
+    outline-offset: 3px;
+}
+
+/* ============================================
+   FOOTER
+   Se conserva su diseño de styles.css
+   ============================================ */
+
+.editar-publicacion-admin > .main-footer {
+    order: 3;
+    margin-top: auto;
+}
+
+/* ============================================
+   RESPONSIVE - TABLETS
+   ============================================ */
+
+@media (max-width: 900px) {
+
+    .editar-publicacion-admin > .admin-nav {
+        padding: 16px 25px;
+    }
+
+    .editar-publicacion-admin .admin-nav .nav-links {
+        gap: 10px 18px;
+    }
+
+    .editar-publicacion-admin > form {
+        padding: 35px;
+    }
+
+}
+
+/* ============================================
+   RESPONSIVE - CELULARES
+   ============================================ */
+
+@media (max-width: 600px) {
+
+    .editar-publicacion-admin > .admin-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+
+        padding: 18px 20px;
+    }
+
+    .editar-publicacion-admin .admin-nav > h1 {
+        font-size: 1.12rem;
+    }
+
+    .editar-publicacion-admin .admin-nav .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 10px 16px;
+    }
+
+    .editar-publicacion-admin .admin-nav .nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .editar-publicacion-admin > h1 {
+        width: calc(100% - 32px);
+        margin: 34px auto 24px;
+        font-size: 1.85rem;
+    }
+
+    .editar-publicacion-admin > form {
+        width: calc(100% - 32px);
+
+        margin-bottom: 40px;
+        padding: 26px 21px;
+
+        border-radius: 12px;
+    }
+
+    .editar-publicacion-admin > form > label {
+        margin-top: 22px;
+        font-size: 0.9rem;
+    }
+
+    .editar-publicacion-admin > form > input[type="text"],
+    .editar-publicacion-admin > form > textarea,
+    .editar-publicacion-admin > form > select {
+        font-size: 16px;
+    }
+
+    .editar-publicacion-admin > form > button[type="submit"] {
+        margin-top: 28px;
+    }
+
+}

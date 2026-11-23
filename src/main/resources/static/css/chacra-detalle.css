@@ -1,7 +1,3 @@
-/* =========================================================
-   CHACRA DETALLE
-   Usa la paleta general definida en styles.css
-   ========================================================= */
 
 
 /* CONTENEDOR GENERAL */
@@ -538,6 +534,135 @@
 }
 
 
+/* =========================================
+   SECCIÓN DE CERTIFICACIONES
+========================================= */
+.certifications-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.cert-item {
+    display: flex;
+    align-items: center;
+    background-color: #f8fcf9;
+    border: 1px solid #c3e6cb;
+    border-radius: 8px;
+    padding: 12px 15px;
+    transition: transform 0.2s ease;
+}
+
+.cert-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.cert-badge-visual {
+    background-color: #1b4332;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 8px 10px;
+    border-radius: 4px;
+    margin-right: 15px;
+    text-align: center;
+    line-height: 1.1;
+}
+
+.cert-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.cert-info strong {
+    color: #1b4332;
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.cert-info span {
+    color: #495057;
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   SECCIÓN DE CATÁLOGO DE PRODUCTOS
+========================================= */
+.products-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-left: 4px solid #2d6a4f;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.product-details {
+    flex: 1;
+    padding-right: 20px;
+}
+
+.product-details h3 {
+    margin: 0 0 5px 0;
+    color: #212529;
+    font-size: 1.15rem;
+}
+
+.product-details p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.product-commercial {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 120px;
+    border-left: 1px solid #e9ecef;
+    padding-left: 20px;
+}
+
+.product-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1b4332;
+    margin-bottom: 5px;
+}
+
+.product-stock {
+    font-size: 0.85rem;
+    color: #495057;
+    background-color: #f1f3f5;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.empty-catalog {
+    background-color: #f8f9fa;
+    border: 1px dashed #ced4da;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    color: #6c757d;
+    margin-top: 20px;
+}
+
+
 /* =========================================================
    ACCIONES
    ========================================================= */
@@ -660,4 +785,36 @@
         padding: 20px;
     }
 
+}
+
+
+/* TÍTULO SUPERIOR PUBLICACIONES */
+
+.titulo-publicaciones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 68px;
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 12px 20px;
+
+    background-color: #2e8b57;
+    color: #ffffff;
+
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 768px) {
+    .titulo-publicaciones {
+        min-height: 58px;
+        padding: 10px 16px;
+    }
 }

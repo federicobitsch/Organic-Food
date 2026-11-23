@@ -2,7 +2,6 @@ package com.Proyectochacras.FoodOrganic.service;
 
 import com.Proyectochacras.FoodOrganic.models.Certificacion;
 import com.Proyectochacras.FoodOrganic.repositories.CertificacionRepository;
-import com.Proyectochacras.FoodOrganic.repositories.ChacraRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,16 +13,41 @@ public class CertificacionService {
     @Autowired
     private CertificacionRepository certificacionRepository;
 
+    @Autowired
+    private HistorialAuditoriaService auditoriaService; // Inyectamos el servicio de auditoría
+
     public List<Certificacion> listarTodas() {
         return certificacionRepository.findAll();
     }
 
-    public Certificacion guardar(Certificacion certificacion) {
-        // Acá a futuro podemos agregar una regla para que no repita el nombre
-        return certificacionRepository.save(certificacion);
+    // Guardado con Auditoría
+    public Certificacion guardar(Certificacion certificacion, String emailAdmin) {
+        Certificacion guardada = certificacionRepository.save(certificacion);
+
+        auditoriaService.registrarAccion(
+                "CREACION",
+                "Se creó el sello oficial: " + guardada.getNombreCert(),
+                "Certificacion",
+                guardada.getId(),
+                emailAdmin
+        );
+
+        return guardada;
     }
 
-    public void eliminar(Long id) {
-        certificacionRepository.deleteById(id);
+    public void eliminarCertificacion(Long id, String emailAdmin) {
+        Certificacion certificacion = certificacionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Certificación no encontrada"));
+
+        certificacionRepository.delete(certificacion);
+
+        // Registrar la acción en la auditoría
+        auditoriaService.registrarAccion(
+                "ELIMINACION",
+                "Se eliminó la certificación: " + certificacion.getNombreCert(),
+                "Certificacion",
+                id,
+                emailAdmin != null ? emailAdmin : "Sistema"
+        );
     }
 }

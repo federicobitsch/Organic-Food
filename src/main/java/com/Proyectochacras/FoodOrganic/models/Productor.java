@@ -23,6 +23,7 @@ public class Productor {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
+
     private List<Chacra> chacras = new ArrayList<>();
 
     @Column(nullable = false, length = 1000)

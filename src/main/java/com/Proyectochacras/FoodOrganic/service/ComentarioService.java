@@ -14,6 +14,8 @@ public class ComentarioService {
     private ComentarioRepository comentarioRepository;
     @Autowired
     private BlogRepository blogRepository;
+    @Autowired
+    private HistorialAuditoriaService auditoriaService;
 
 
     public Comentario getComentario(Long id) {
@@ -32,8 +34,16 @@ public class ComentarioService {
         }
     }
 
-    public void eliminarComentario(Long id) {
-        comentarioRepository.deleteById(id);
-    }
+    public void eliminarComentario(Long id, String emailAdmin) {
 
+        comentarioRepository.deleteById(id);
+
+        auditoriaService.registrarAccion(
+                "ELIMINACION",
+                "El administrador elimino un comentario del blog,",
+                "Comentario",
+                id,
+                emailAdmin
+        );
+    }
 }

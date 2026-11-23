@@ -1,10 +1,8 @@
 package com.Proyectochacras.FoodOrganic.service;
 
 import com.Proyectochacras.FoodOrganic.models.HistorialAuditoria;
-import com.Proyectochacras.FoodOrganic.models.Usuario;
 import com.Proyectochacras.FoodOrganic.repositories.HistorialAuditoriaRepository;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
+import com.Proyectochacras.FoodOrganic.repositories.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,49 +10,25 @@ import org.springframework.stereotype.Service;
 public class HistorialAuditoriaService {
 
     @Autowired
-    private HistorialAuditoriaRepository historialAuditoriaRepository;
+    private HistorialAuditoriaRepository auditoriaRepository;
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    @Autowired
+    private UsuarioRepository usuarioRepository;
 
-    public void registrar(
-            Usuario usuario,
-            String accion,
-            String entidad,
-            Long entidadId,
-            Object valoresAntes,
-            Object valoresNuevos) {
+    public void registrarAccion(String accion, String detalle, String entidad, Long entidadId, String emailUsuario) {
+        HistorialAuditoria registro = new HistorialAuditoria();
+        registro.setAccion(accion);
+        registro.setDetalle(detalle);
+        registro.setEntidad(entidad);
+        registro.setEntidadId(entidadId);
 
-        try {
-
-            HistorialAuditoria registro = new HistorialAuditoria();
-
-            registro.setUsuario(usuario);
-            registro.setAccion(accion);
-            registro.setEntidad(entidad);
-            registro.setEntidadId(entidadId);
-
-            String antes = valoresAntes != null
-                    ? objectMapper.writeValueAsString(valoresAntes)
-                    : "{}";
-
-            String nuevos = valoresNuevos != null
-                    ? objectMapper.writeValueAsString(valoresNuevos)
-                    : "{}";
-
-            String detalle =
-                    "ANTES: " + antes
-                            + " | DESPUES: " + nuevos;
-
-            registro.setDetalle(detalle);
-
-            historialAuditoriaRepository.save(registro);
-
-        } catch (Exception e) {
-
-            System.out.println(
-                    "Error al registrar historial: "
-                            + e.getMessage()
-            );
+        // Buscamos el ID del usuario responsable
+        if (emailUsuario != null) {
+            usuarioRepository.findByEmail(emailUsuario).ifPresent(usuario -> {
+                registro.setUsuarioId(usuario.getId());
+            });
         }
+
+        auditoriaRepository.save(registro);
     }
 }

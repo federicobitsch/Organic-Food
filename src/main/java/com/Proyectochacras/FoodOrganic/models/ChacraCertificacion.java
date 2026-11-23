@@ -41,4 +41,61 @@ public class ChacraCertificacion {
     public ChacraCertificacion() {}
 
     // Getters y setters
+
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Chacra getChacra() {
+        return chacra;
+    }
+
+    public void setChacra(Chacra chacra) {
+        this.chacra = chacra;
+    }
+
+    public Certificacion getCertificacion() {
+        return certificacion;
+    }
+
+    public void setCertificacion(Certificacion certificacion) {
+        this.certificacion = certificacion;
+    }
+
+    public LocalDate getFechaOtorgamiento() {
+        return fechaOtorgamiento;
+    }
+
+    public void setFechaOtorgamiento(LocalDate fechaOtorgamiento) {
+        this.fechaOtorgamiento = fechaOtorgamiento;
+    }
+
+    public LocalDate getFechaVencimiento() {
+        return fechaVencimiento;
+    }
+
+    public void setFechaVencimiento(LocalDate fechaVencimiento) {
+        this.fechaVencimiento = fechaVencimiento;
+    }
+
+    public String getNumeroCertificado() {
+        return numeroCertificado;
+    }
+
+    public void setNumeroCertificado(String numeroCertificado) {
+        this.numeroCertificado = numeroCertificado;
+    }
+
+    public Boolean getActivo() {
+        return activo;
+    }
+
+    public void setActivo(Boolean activo) {
+        this.activo = activo;
+    }
 }

@@ -1,168 +1,616 @@
+
 <!DOCTYPE html>
 <html lang="es"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="/css/productosOrganicos.css">
-  <link rel="stylesheet" href="/css/styles.css">
-  <link rel="shortcut icon" href="/imagenes/logo-website.png" type="image/x-icon">
-  <title>Beneficios Orgánicos - Organic Food</title>
+
+  <title>Productos Orgánicos | Organic Food</title>
+
+  <!-- FUENTES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+  <!-- ESTILOS -->
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" th:href="@{/css/productosOrganicos.css}">
+
+  <link rel="shortcut icon"
+        th:href="@{/imagenes/logo-website.png}"
+        type="image/x-icon">
 </head>
+
 <body>
 
-<!-- NAVBAR -->
+<!-- ========================================= -->
+<!-- NAVBAR ORIGINAL -->
+<!-- ========================================= -->
+
 <nav class="nav-container">
+
   <div class="user-info" th:if="${usuario != null}">
+
     <a th:href="@{/perfil}">
       <img id="nav-profile-pic"
-           th:src="${#strings.isEmpty(usuario.fotoPerfil)} ? '/imagenes/avatar-session.jpg' : ${usuario.fotoPerfil}"
-           alt="Avatar" class="avatar-navbar">
+           th:src="${#strings.isEmpty(usuario.fotoPerfil)}
+                 ? '/imagenes/avatar-session.jpg'
+                 : ${usuario.fotoPerfil}"
+           alt="Foto de perfil"
+           class="avatar-navbar">
     </a>
-    <span id="nav-username" th:text="${usuario.nombreUsuario}">Federico Bitsch</span>
+
+    <span id="nav-username"
+          th:text="${usuario.nombreUsuario}">
+            Usuario
+        </span>
+
   </div>
 
   <div class="nav-links">
+
     <a th:href="@{/index}">Inicio</a>
+
     <a th:href="@{/contactoSoporte}">Soporte</a>
+
     <a th:href="@{/publicaciones}">Publicaciones</a>
+
     <a th:href="@{/blog}">Blog</a>
-    <a th:href="@{/login}" sec:authorize="!isAuthenticated()" class="btn-login">Iniciar sesión</a>
-    <a th:href="@{/admin/dashboard}" th:if="${usuario != null && usuario.role.name() == 'ADMINISTRADOR'}" class="admin-link">Panel Admin</a>
-    <form th:action="@{/logout}" method="post" th:if="${usuario != null}" style="display:inline;">
-      <button type="submit" class="btn-logout-nav">Cerrar Sesión</button>
+
+    <a th:href="@{/login}"
+       sec:authorize="!isAuthenticated()"
+       class="btn-login">
+      Iniciar sesión
+    </a>
+
+    <a th:href="@{/admin/dashboard}"
+       th:if="${usuario != null && usuario.role.name() == 'ADMINISTRADOR'}"
+       class="admin-link">
+      Panel Admin
+    </a>
+
+    <form th:action="@{/logout}"
+          method="post"
+          th:if="${usuario != null}"
+          style="display:inline;">
+
+      <button type="submit" class="btn-logout-nav">
+        Cerrar Sesión
+      </button>
+
     </form>
+
   </div>
+
 </nav>
 
-<!-- HERO SECTION INMERSIVO -->
-<header class="hero-organico">
-  <div class="hero-content">
-    <h1>El Sabor de la Naturaleza en tu Mesa</h1>
-    <p>Descubrí por qué elegir alimentos orgánicos es la mejor decisión para tu salud y para nuestra Tierra del Fuego.</p>
-  </div>
-</header>
 
-<!-- RECOMENDACIONES MÉDICAS -->
-<section class="medical-recommendations container">
-  <div class="section-header">
-    <h2>¿Por qué los médicos recomiendan lo Orgánico?</h2>
-    <p class="subtitle">Expertos en nutrición aseguran que el consumo de productos libres de químicos reduce riesgos de enfermedades crónicas y fortalece el sistema inmunológico.</p>
-  </div>
+<!-- ========================================= -->
+<!-- CONTENIDO PRINCIPAL -->
+<!-- ========================================= -->
 
-  <div class="benefits-grid">
-    <div class="benefit-card-pro">
-      <div class="icon-circle">🍎</div>
-      <h3>Frutas Orgánicas</h3>
-      <p>Poseen hasta un 40% más de antioxidantes que las convencionales, vitales para prevenir el envejecimiento celular.</p>
-    </div>
-    <div class="benefit-card-pro">
-      <div class="icon-circle">🥦</div>
-      <h3>Verduras de Estación</h3>
-      <p>Al crecer en su tiempo natural, concentran mayor cantidad de vitaminas C y E, esenciales para la vista y la piel.</p>
-    </div>
-    <div class="benefit-card-pro">
-      <div class="icon-circle">🌾</div>
-      <h3>Cereales Integrales</h3>
-      <p>Sin aditivos ni pesticidas, ayudan a regular la flora intestinal y mejoran la absorción de nutrientes.</p>
-    </div>
-  </div>
+<main class="organic-page">
 
-  <div class="medical-quote">
-    <blockquote>
-      "Comer orgánico no es solo una moda, es devolverle al cuerpo la pureza química que necesita para funcionar al 100%."
-    </blockquote>
-    <cite>— Comité de Nutrición de Tierra del Fuego</cite>
-  </div>
-</section>
+  <!-- HERO PRINCIPAL -->
 
-<!-- IMPACTO AMBIENTAL -->
-<section class="environmental-impact">
-  <div class="container">
-    <div class="section-header">
-      <h2>Compromiso con la Tierra del Fuego</h2>
-      <p class="subtitle">La producción orgánica no solo cuida tu salud, sino que protege nuestro ecosistema fueguino eliminando la contaminación de napas y suelos.</p>
-    </div>
+  <header class="organic-hero">
 
-    <div class="impact-grid">
-      <div class="impact-item">
-        <img src="/imagenes/Polinizadores.jpg" alt="Protección de Polinizadores" class="impact-img">
-        <h4>Protección de Polinizadores</h4>
-        <p>Al no usar pesticidas, permitimos que las abejas y fauna local prosperen, manteniendo el equilibrio biológico.</p>
+    <div class="organic-container organic-hero-grid">
+
+      <div class="organic-hero-content">
+
+                <span class="organic-label organic-label-light">
+                    ORGANIC FOOD / RÍO GRANDE
+                </span>
+
+        <h1 class="organic-main-title">
+          Productos Orgánicos
+        </h1>
+
+        <p class="organic-hero-description">
+          Conocé cómo se producen los alimentos orgánicos,
+          qué los caracteriza y por qué es importante
+          conocer el origen de lo que consumimos.
+        </p>
+
+        <div class="organic-hero-actions">
+
+          <a href="#informacion"
+             class="organic-btn organic-btn-white">
+            Conocer más
+          </a>
+
+          <a th:href="@{/publicaciones}"
+             class="organic-hero-link">
+            Explorar publicaciones
+          </a>
+
+        </div>
+
       </div>
-      <div class="impact-item">
-        <img src="/imagenes/agua-medioambiente.jpg" alt="Cuidado del Agua" class="impact-img">
-        <h4>Cuidado del Agua</h4>
-        <p>Nuestras chacras utilizan métodos de riego que evitan el desperdicio y la filtración de químicos tóxicos.</p>
-      </div>
-      <div class="impact-item">
-        <img src="/imagenes/cultivo.jpg" alt="Suelo Vivo" class="impact-img">
-        <h4>Suelo Vivo</h4>
-        <p>Fomentamos la rotación de cultivos para que la tierra recupere sus minerales de forma natural.</p>
-      </div>
-    </div> <!-- /impact-grid -->
-  </div> <!-- /container -->
-</section>
 
-<!-- TABLA COMPARATIVA -->
-<section class="comparison-section container">
-  <div class="section-header">
-    <h2>Orgánico vs. Convencional</h2>
-    <p class="subtitle">Conocé las diferencias clave que impactan en tu día a día.</p>
-  </div>
+      <aside class="organic-hero-panel">
 
-  <div class="table-container">
-    <table class="comparison-table">
-      <thead>
-      <tr>
-        <th>Característica</th>
-        <th class="highlight-col">🍎 Producto Orgánico</th>
-        <th>🏭 Producto Convencional</th>
-      </tr>
-      </thead>
-      <tbody>
-      <tr>
-        <td><strong>Sabor</strong></td>
-        <td class="highlight-col">Intenso y natural (maduración al sol)</td>
-        <td>A menudo insípido (maduración en cámaras)</td>
-      </tr>
-      <tr>
-        <td><strong>Químicos</strong></td>
-        <td class="highlight-col">0% Pesticidas sintéticos</td>
-        <td>Presencia de residuos químicos</td>
-      </tr>
-      <tr>
-        <td><strong>Nutrientes</strong></td>
-        <td class="highlight-col">Hasta 60% más antioxidantes</td>
-        <td>Niveles estándar</td>
-      </tr>
-      <tr>
-        <td><strong>Conservación</strong></td>
-        <td class="highlight-col">Tiempo natural (libre de ceras)</td>
-        <td>Prolongada artificialmente</td>
-      </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+                <span class="organic-label organic-label-light">
+                    PRODUCCIÓN RESPONSABLE
+                </span>
 
-<!-- QUICK FACTS -->
-<section class="quick-facts container">
-  <div class="facts-wrapper">
-    <div class="fact-box">
-      <h4>💡 ¿Sabías que?</h4>
-      <p>Un suelo orgánico captura mucho más dióxido de carbono que uno tratado con químicos, ayudando a combatir el cambio climático desde nuestra provincia.</p>
+        <h2>Del productor a la comunidad</h2>
+
+        <p>
+          Organic Food acerca información sobre las
+          chacras, sus productores y los alimentos
+          disponibles en Río Grande.
+        </p>
+
+        <div class="organic-hero-divider"></div>
+
+        <div class="organic-hero-features">
+          <span>Origen</span>
+          <span>Producción</span>
+          <span>Comunidad</span>
+        </div>
+
+      </aside>
+
     </div>
-  </div>
-</section>
 
-<!-- FOOTER -->
+  </header>
+
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 1 - INFORMACIÓN -->
+  <!-- ========================================= -->
+
+  <section class="organic-section"
+           id="informacion">
+
+    <div class="organic-container">
+
+      <div class="organic-section-heading">
+
+        <div>
+
+                    <span class="organic-label">
+                        01 / INFORMACIÓN ESENCIAL
+                    </span>
+
+          <h2>
+            ¿Qué caracteriza a un producto orgánico?
+          </h2>
+
+        </div>
+
+        <p>
+          La producción orgánica se basa en prácticas
+          y requisitos específicos. Conocerlos permite
+          tomar decisiones de consumo mejor informadas.
+        </p>
+
+      </div>
+
+
+      <div class="organic-cards-grid">
+
+        <!-- CARD 1 -->
+
+        <article class="organic-card">
+
+          <span class="organic-card-number">01</span>
+
+          <h3>Producción regulada</h3>
+
+          <p>
+            Los productos orgánicos se obtienen
+            mediante sistemas de producción que
+            deben cumplir normas específicas sobre
+            cultivos, insumos y elaboración.
+          </p>
+
+          <span class="organic-card-footer">
+                        Métodos de producción
+                    </span>
+
+        </article>
+
+
+        <!-- CARD 2 -->
+
+        <article class="organic-card">
+
+          <span class="organic-card-number">02</span>
+
+          <h3>Cuidado del ambiente</h3>
+
+          <p>
+            La producción orgánica promueve prácticas
+            orientadas a conservar la fertilidad
+            del suelo, favorecer la biodiversidad
+            y gestionar responsablemente los recursos.
+          </p>
+
+          <span class="organic-card-footer">
+                        Suelo y biodiversidad
+                    </span>
+
+        </article>
+
+
+        <!-- CARD 3 -->
+
+        <article class="organic-card">
+
+          <span class="organic-card-number">03</span>
+
+          <h3>Origen y trazabilidad</h3>
+
+          <p>
+            Conocer la procedencia de los alimentos
+            y sus etapas de producción facilita
+            el acceso a información sobre
+            cómo llegan al consumidor.
+          </p>
+
+          <span class="organic-card-footer">
+                        Información verificable
+                    </span>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 2 - CERTIFICACIÓN -->
+  <!-- ========================================= -->
+
+  <section class="organic-section organic-section-soft">
+
+    <div class="organic-container organic-info-grid">
+
+      <div class="organic-info-content">
+
+                <span class="organic-label">
+                    02 / COMPRA INFORMADA
+                </span>
+
+        <h2>
+          ¿Cómo reconocer un producto orgánico?
+        </h2>
+
+        <p>
+          En Argentina, los términos orgánico,
+          ecológico y biológico están regulados.
+          Los alimentos comercializados bajo esas
+          denominaciones deben cumplir con los
+          requisitos del sistema de certificación
+          correspondiente.
+        </p>
+
+        <p>
+          Es importante distinguir entre un alimento
+          producido localmente y uno certificado como
+          orgánico. La procedencia local no implica,
+          por sí sola, una certificación.
+        </p>
+
+        <a href="https://www.argentina.gob.ar/senasa/programassanitarios/produccion-organica"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="organic-inline-link">
+          Consultar información oficial de SENASA
+        </a>
+
+      </div>
+
+
+      <div class="organic-check-panel">
+
+        <h3>Qué conviene verificar</h3>
+
+        <div class="organic-check-item">
+
+          <span class="organic-check-number">01</span>
+
+          <div>
+            <h4>Identificación del producto</h4>
+            <p>
+              Revisar el etiquetado y los datos
+              del alimento comercializado.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="organic-check-item">
+
+          <span class="organic-check-number">02</span>
+
+          <div>
+            <h4>Certificación</h4>
+            <p>
+              Comprobar los sellos y la información
+              que respaldan su condición orgánica.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="organic-check-item">
+
+          <span class="organic-check-number">03</span>
+
+          <div>
+            <h4>Procedencia</h4>
+            <p>
+              Conocer al productor y el establecimiento
+              del que proviene el alimento.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 3 - PRODUCCIÓN LOCAL -->
+  <!-- ========================================= -->
+
+  <section class="organic-section">
+
+    <div class="organic-container">
+
+      <div class="organic-section-heading">
+
+        <div>
+
+                    <span class="organic-label">
+                        03 / PRODUCCIÓN LOCAL
+                    </span>
+
+          <h2>
+            La producción de Río Grande
+          </h2>
+
+        </div>
+
+        <p>
+          Organic Food busca dar visibilidad
+          a los productores locales y facilitar
+          el acceso a información sobre sus chacras
+          y los productos que ofrecen.
+        </p>
+
+      </div>
+
+
+      <div class="organic-cards-grid">
+
+        <article class="organic-card organic-card-soft">
+
+                    <span class="organic-card-number">
+                        PRODUCTORES
+                    </span>
+
+          <h3>Conocé a quienes producen</h3>
+
+          <p>
+            Cada productor puede compartir información
+            sobre su actividad y acercar su trabajo
+            a los consumidores de la ciudad.
+          </p>
+
+        </article>
+
+
+        <article class="organic-card organic-card-soft">
+
+                    <span class="organic-card-number">
+                        CHACRAS
+                    </span>
+
+          <h3>Establecimientos locales</h3>
+
+          <p>
+            Consultá información sobre las chacras,
+            su ubicación declarada y las actividades
+            productivas que desarrollan.
+          </p>
+
+        </article>
+
+
+        <article class="organic-card organic-card-soft">
+
+                    <span class="organic-card-number">
+                        PRODUCTOS
+                    </span>
+
+          <h3>Catálogo y disponibilidad</h3>
+
+          <p>
+            Explorá los productos publicados
+            y conocé sus descripciones,
+            precios y disponibilidad informada
+            por cada productor.
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN 4 - PREGUNTAS FRECUENTES -->
+  <!-- ========================================= -->
+
+  <section class="organic-section organic-section-soft">
+
+    <div class="organic-container organic-faq-grid">
+
+      <div>
+
+                <span class="organic-label">
+                    04 / INFORMACIÓN ÚTIL
+                </span>
+
+        <h2 class="organic-faq-title">
+          Preguntas frecuentes
+        </h2>
+
+        <p class="organic-faq-description">
+          Algunas respuestas para comprender
+          mejor la producción orgánica
+          y su relación con el consumo local.
+        </p>
+
+      </div>
+
+
+      <div class="organic-faq-list">
+
+        <details class="organic-faq-item">
+
+          <summary>
+            ¿Todos los productos locales son orgánicos?
+          </summary>
+
+          <p>
+            No. La producción local identifica
+            la procedencia del alimento.
+            La denominación orgánico responde
+            a requisitos y certificaciones específicos.
+          </p>
+
+        </details>
+
+
+        <details class="organic-faq-item">
+
+          <summary>
+            ¿Orgánico y agroecológico son lo mismo?
+          </summary>
+
+          <p>
+            No necesariamente. Pueden compartir
+            algunas prácticas, pero la denominación
+            orgánico requiere cumplir los requisitos
+            legales de certificación.
+          </p>
+
+        </details>
+
+
+        <details class="organic-faq-item">
+
+          <summary>
+            ¿Los alimentos orgánicos siempre
+            tienen más nutrientes?
+          </summary>
+
+          <p>
+            No se puede afirmar de manera general.
+            El contenido nutricional depende
+            del alimento, su variedad, el cultivo,
+            la cosecha y la conservación.
+          </p>
+
+        </details>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================= -->
+  <!-- SECCIÓN FINAL -->
+  <!-- ========================================= -->
+
+  <section class="organic-cta">
+
+    <div class="organic-container organic-cta-content">
+
+      <div>
+
+                <span class="organic-label organic-label-light">
+                    ORGANIC FOOD
+                </span>
+
+        <h2>
+          Descubrí la producción local
+        </h2>
+
+        <p>
+          Explorá las chacras y conocé los productos
+          que comparten los productores de Río Grande.
+        </p>
+
+      </div>
+
+      <div class="organic-cta-actions">
+
+        <a th:href="@{/publicaciones}"
+           class="organic-btn organic-btn-white">
+          Ver publicaciones
+        </a>
+
+        <a th:href="@{/blog}"
+           class="organic-hero-link">
+          Visitar el blog
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- ========================================= -->
+<!-- FOOTER ORIGINAL -->
+<!-- ========================================= -->
+
 <footer class="main-footer">
+
   <div class="footer-content">
-    <p>&copy; 2026 <strong>Organic Food</strong>. Todos los derechos reservados</p>
-    <p>Desarrollado por <strong>Federico Bitsch</strong> | DARKOR TECH Solutions</p>
+
+    <p>
+      &copy; 2026
+      <strong>Organic Food</strong>.
+      Todos los derechos reservados
+    </p>
+
+    <p>
+      Desarrollado por
+      <strong>Federico Bitsch</strong>
+      | DARKOR TECH Solutions
+    </p>
+
   </div>
+
 </footer>
 
 </body>

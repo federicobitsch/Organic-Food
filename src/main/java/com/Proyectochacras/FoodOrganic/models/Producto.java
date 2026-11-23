@@ -1,10 +1,7 @@
 package com.Proyectochacras.FoodOrganic.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-
-import java.math.BigDecimal;
-import java.time.LocalDate;
 
 @Entity
 @Table(name = "producto")
@@ -14,40 +11,47 @@ public class Producto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "chacra_id", nullable = false)
-    private Chacra chacra;
-
-    @NotBlank
-    @Column(nullable = false, length = 150)
+    @Column(nullable = false)
     private String nombre;
 
-    @Column(length = 1500)
+    @Column(length = 500)
     private String descripcion;
 
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal precio;
-
     @Column(nullable = false)
-    private Integer stock = 0;
+    private Double precio;
 
-    @Column(nullable = false)
-    private Boolean activo = true;
+    private Integer stockDisponible;
 
-    private LocalDate fechaCreacion;
+    @Column(name = "estado_producto")
+    private Boolean activo = true; // Para borrado lógico (soft delete)
 
-    @PrePersist
-    public void prePersist() {
-        if (fechaCreacion == null) {
-            fechaCreacion = LocalDate.now();
-        }
-
-        if (stock == null) {
-            stock = 0;
-        }
-    }
+    // Relación: Muchos productos pertenecen a una sola Chacra
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "chacra_id", nullable = false)
+    @JsonBackReference
+    private Chacra chacra;
 
     public Producto() {}
 
-    // Generar getters y setters
+    // Getters y Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+
+    public Double getPrecio() { return precio; }
+    public void setPrecio(Double precio) { this.precio = precio; }
+
+    public Integer getStockDisponible() { return stockDisponible; }
+    public void setStockDisponible(Integer stockDisponible) { this.stockDisponible = stockDisponible; }
+
+    public Boolean getActivo() { return activo; }
+    public void setActivo(Boolean activo) { this.activo = activo; }
+
+    public Chacra getChacra() { return chacra; }
+    public void setChacra(Chacra chacra) { this.chacra = chacra; }
 }

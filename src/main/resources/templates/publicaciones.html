@@ -22,7 +22,7 @@
                  th:src="${#strings.isEmpty(usuario.fotoPerfil)} ? '/imagenes/avatar-session.jpg' : ${usuario.fotoPerfil}"
                  alt="Avatar" class="avatar-navbar">
         </a>
-        <span id="nav-username" th:text="${usuario.nombreUsuario}">Federico Bitsch</span>
+        <span id="nav-username" th:text="${usuario.nombreUsuario}">Usuario</span>
     </div>
 
     <div class="nav-links">
@@ -35,6 +35,11 @@
 
         <a th:href="@{/admin/dashboard}" th:if="${usuario != null && usuario.role.name() == 'ADMINISTRADOR'}" class="admin-link">Panel Admin</a>
 
+        <a th:href="@{/productor/productos}"
+           th:if="${usuario != null && (usuario.role.name() == 'PRODUCTOR' || usuario.role.name() == 'ADMINISTRADOR')}"
+           class="btn-productor">
+            Panel de Productor
+        </a>
         <form th:action="@{/logout}" method="post" th:if="${usuario != null}" style="display:inline;">
             <button type="submit" class="btn-logout-nav">Cerrar Sesión</button>
         </form>
@@ -42,7 +47,7 @@
 </nav>
 
 <main class="container">
-    <!-- Listado de Chacras (Visible para todos) -->
+
     <section id="publicaciones-container" class="grid-container"></section>
 
     <hr class="separator">
@@ -58,12 +63,6 @@
                 <input type="text" id="nombreChacra" placeholder="Ej: Chacra La Perla">
             </div>
 
-            <!-- Input de imagen oculto por ahora según tu JS -->
-            <div class="input-group" style="display: none;">
-                <label for="imagenChacra">Foto de la Chacra</label>
-                <input type="file" id="imagenChacra" accept="image/*">
-            </div>
-
             <div class="input-group">
                 <label for="descripcion">¿Qué produces?</label>
                 <textarea id="descripcion" rows="4" placeholder="Describí tus productos orgánicos..."></textarea>
@@ -73,6 +72,42 @@
                 <label for="ubicacionChacra">Ubicación</label>
                 <input type="text" id="ubicacionChacra" placeholder="Ej: Calle 123, Río Grande">
             </div>
+
+            <div class="input-group">
+                <label for="telefono">Número de Contacto / WhatsApp</label>
+                <input type="text" id="telefono" name="telefono" placeholder="Ej: +54 9 2964 123456" required>
+            </div>
+
+
+            <div class="input-group">
+                <label for="imagenPrincipalFile">
+                    Foto o Logo de la Chacra:
+                </label>
+
+                <div class="image-preview-container"
+                     style="margin-bottom: 10px;">
+
+                    <img id="chacra-preview"
+                         alt="Vista previa de la chacra"
+                         style="width: 120px;
+                    height: 120px;
+                    object-fit: cover;
+                    border-radius: 8px;
+                    border: 1px solid #ccc;
+                    display: none;">
+                </div>
+
+                <input type="file"
+                       id="imagenPrincipalFile"
+                       name="imagenFile"
+                       accept="image/jpeg,image/png,image/webp"
+                       onchange="previewChacraImage(event)">
+
+                <input type="hidden"
+                       id="imagenPrincipal"
+                       name="imagenPrincipal">
+            </div>
+
 
             <div class="input-group">
                 <label for="estadoChacra">Disponibilidad</label>
@@ -86,11 +121,27 @@
         </div>
     </section>
 
-    <!-- Mensaje para Anónimos (SOLO VISIBLE SI NO ESTÁ LOGUEADO) -->
-    <section class="form-section" sec:authorize="!isAuthenticated()" style="text-align: center; padding: 40px; background-color: #f1f8e9; border-radius: 8px;">
-        <h3 style="color: #2e7d32; margin-bottom: 10px;">¿Sos productor y querés aparecer acá?</h3>
-        <p style="color: #555; margin-bottom: 20px;">Necesitás iniciar sesión en tu cuenta para poder registrar tu chacra.</p>
-        <a th:href="@{/login}" style="background-color: #1b5e20; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;">Iniciar Sesión / Registrarse</a>
+    <!-- Banner de Invitación a Productor (Modo Marketplace Formal) -->
+    <section class="form-section cta-productor-card" sec:authorize="!isAuthenticated()">
+        <div class="cta-productor-content">
+            <div class="cta-icon-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </div>
+            <div class="cta-text-wrapper">
+                <span class="badge-oficial">Portal de Productores Locales</span>
+                <h3>¿Tenés una Chacra en Río Grande y querés vender acá?</h3>
+                <p>Sumate a la red de producción orgánica. Al registrarte vas a poder gestionar tu catálogo, actualizar stock y conectar directo con los vecinos.</p>
+            </div>
+            <div class="cta-action">
+                <a th:href="@{/login}" class="btn-cta-productor">
+                    <span>Registrar mi Chacra</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+        </div>
     </section>
 </main>
 

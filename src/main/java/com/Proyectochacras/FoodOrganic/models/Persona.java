@@ -20,7 +20,7 @@ public class Persona {
     private String apellido;
 
     @NotBlank(message = "El DNI es obligatorio")
-    @Column(nullable = false, unique = true, length = 20)
+    @Column(nullable = false, length = 50)
     private String dni;
 
     @NotBlank(message = "El teléfono es obligatorio")

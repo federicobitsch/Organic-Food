@@ -1,7 +1,9 @@
 package com.Proyectochacras.FoodOrganic.controllers;
 
 import com.Proyectochacras.FoodOrganic.dto.UsuarioDTO;
+import com.Proyectochacras.FoodOrganic.models.Persona;
 import com.Proyectochacras.FoodOrganic.models.Usuario;
+import com.Proyectochacras.FoodOrganic.repositories.PersonaRepository;
 import com.Proyectochacras.FoodOrganic.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +21,9 @@ import java.util.Map;
 @Controller
 @RequestMapping("/perfil")
 public class PerfilController {
+
+    @Autowired
+    private PersonaRepository personaRepository;
 
     @Autowired
     private UsuarioService usuarioService;
@@ -49,8 +54,8 @@ public class PerfilController {
         datos.put("bio", usuario.getBio());
         datos.put("rol", usuario.getRole().name());
         datos.put("fechaRegistro", usuario.getFechaRegistro().toString());
-
-        // Si fotoPerfil es null en la DB, enviamos la ruta de tu avatar por defecto
+        String dniPersona = (usuario.getPersona() != null) ? usuario.getPersona().getDni() : "";
+        datos.put("dni", dniPersona);
         String foto = (usuario.getFotoPerfil() != null) ? usuario.getFotoPerfil() : "/imagenes/avatar-session.jpg";
         datos.put("profilePic", foto);
 
@@ -64,11 +69,13 @@ public class PerfilController {
         return ResponseEntity.ok(usuarioService.obtenerDatosUsuarioPorEmail(userDetails.getUsername()));
     }
 
-
     @PostMapping("/actualizar")
     @ResponseBody
     public ResponseEntity<?> actualizarPerfil(@AuthenticationPrincipal UserDetails userDetails,
                                               @RequestParam("username") String username,
+                                              @RequestParam("nombrePersona") String nombrePersona,
+                                              @RequestParam("apellidoPersona") String apellidoPersona,
+                                              @RequestParam("dni") String dni,
                                               @RequestParam("bio") String bio,
                                               @RequestParam(value = "profilePic", required = false) MultipartFile profilePic) {
         try {
@@ -76,16 +83,37 @@ public class PerfilController {
             usuario.setNombreUsuario(username);
             usuario.setBio(bio);
 
+            // 1. OBTENER O CREAR PERSONA DE FORMA SEGURA
+            Persona persona = usuario.getPersona();
+            if (persona == null) {
+                persona = new Persona();
+            }
+
+            // Actualizamos los datos de la Persona
+            persona.setNombre(nombrePersona);
+            persona.setApellido(apellidoPersona);
+            persona.setDni(dni);
+            persona.setTelefono("Sin registrar");
+
+            // Guardamos la Persona primero para asegurar que exista en la BD con ID válido
+            persona = personaRepository.save(persona);
+
+            // Re-vinculamos la Persona al Usuario por si no estaba asociada
+            usuario.setPersona(persona);
+
+            // 2. PROCESAR IMAGEN BASE64
             if (profilePic != null && !profilePic.isEmpty()) {
                 String imagenBase64 = Base64.getEncoder().encodeToString(profilePic.getBytes());
-                // Guardamos con el prefijo para que el navegador la lea como imagen
                 usuario.setFotoPerfil("data:" + profilePic.getContentType() + ";base64," + imagenBase64);
             }
 
+            // 3. GUARDAR USUARIO
             usuarioService.actualizarPerfilDatos(usuario);
-            return ResponseEntity.ok().body("{\"message\": \"Perfil actualizado\"}");
+
+            return ResponseEntity.ok().body("{\"message\": \"Perfil actualizado con éxito\"}");
         } catch (Exception e) {
-            return ResponseEntity.internalServerError().build();
+            e.printStackTrace(); // Imprime el error exacto en la consola de IntelliJ
+            return ResponseEntity.internalServerError().body("{\"error\": \"" + e.getMessage() + "\"}");
         }
     }
 }

@@ -35,7 +35,10 @@ public class ComentarioController {
         if (c != null && principal != null) {
             // Verificamos que el email del dueño coincida con el usuario logueado
             if (c.getUsuario().getEmail().equals(principal.getName())) {
-                comentarioService.eliminarComentario(id);
+
+                // LE PASAMOS EL ID Y EL EMAIL DEL USUARIO PARA LA AUDITORÍA
+                comentarioService.eliminarComentario(id, principal.getName());
+
                 return "redirect:/blog/" + c.getBlog().getId() + "?deleted=true";
             }
         }

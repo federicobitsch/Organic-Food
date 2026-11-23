@@ -2,14 +2,16 @@ package com.Proyectochacras.FoodOrganic.repositories;
 
 import com.Proyectochacras.FoodOrganic.models.InscripcionEvento;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-public interface InscripcionEventoRepository
-        extends JpaRepository<InscripcionEvento, Long> {
+import java.util.List;
 
-    boolean existsByEventoIdAndProductorId(
-            Long eventoId,
-            Long productorId
-    );
+@Repository
+public interface InscripcionEventoRepository extends JpaRepository<InscripcionEvento, Long> {
+    List<InscripcionEvento> findByEventoId(Long eventoId);
 
+    // cuenta cuántos productores están inscriptos en el evento
     long countByEventoId(Long eventoId);
+
+    boolean existsByEventoIdAndProductorId(Long eventoId, Long productorId);
 }

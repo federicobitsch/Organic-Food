@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferias y Eventos - Organic Food</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/ferias.css">
+    <link rel="shortcut icon" href="/imagenes/logo-website.png" type="image/x-icon">
+</head>
+<body>
+
+<nav class="admin-navbar">
+    <div class="admin-brand">
+        <img src="/imagenes/logo-website.png" alt="Logo" class="admin-logo">
+        <span>Admin Center</span>
+    </div>
+    <div class="admin-nav-links">
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/publicaciones}">Chacras</a>
+        <a th:href="@{/admin/certificaciones}"> Certificaciones</a>
+        <a th:href="@{/logout}" class="btn-logout-admin">Cerrar Sesión</a>
+    </div>
+</nav>
+
+
+<header class="page-header">
+    <div class="container">
+        <h1>Calendario de Ferias Locales</h1>
+        <p>Espacios de encuentro entre productores orgánicos y la comunidad fueguina.</p>
+    </div>
+</header>
+
+<main class="container page-content">
+
+    <!-- Mensajes de estado (Alertas de sistema) -->
+    <div th:if="${param.exito}" class="alert alert-success">
+        Su inscripción se ha registrado correctamente. El administrador ha sido notificado.
+    </div>
+    <div th:if="${param.error}" class="alert alert-danger" th:text="${param.error}"></div>
+
+    <section class="events-grid">
+
+        <article class="event-card" th:each="feria : ${ferias}">
+            <div class="event-card-header">
+                <span class="event-date" th:text="${#temporals.format(feria.fechaInicio, 'dd/MM/yyyy')}">Fecha</span>
+            </div>
+            <div class="event-card-body">
+                <h2 th:text="${feria.titulo}">Título de la Feria</h2>
+                <p class="event-location" th:text="'Ubicación: ' + ${feria.ubicacion}">Ubicación</p>
+                <p class="event-description" th:text="${feria.descripcion}">Descripción del evento.</p>
+
+                <div class="event-footer">
+                    <span class="event-capacity" th:text="'Cupos disponibles: ' + ${feria.cuposDisponibles}">Cupos</span>
+
+                    <!-- Botón solo visible para el rol PRODUCTOR -->
+                    <form sec:authorize="hasRole('PRODUCTOR')" th:action="@{/ferias/{id}/inscribirse(id=${feria.id})}" method="post">
+                        <button type="submit" class="btn-primary">Solicitar Stand</button>
+                    </form>
+
+                    <!-- Mensaje para usuarios normales -->
+                    <div sec:authorize="hasRole('USUARIO')" class="alert-info-small">
+                        Debe registrar una chacra para solicitar un stand.
+                    </div>
+
+
+                    <a sec:authorize="!isAuthenticated()" th:href="@{/login}" class="btn-outline">Iniciar sesión para participar</a>
+                </div>
+            </div>
+        </article>
+
+        <div th:if="${#lists.isEmpty(ferias)}" class="empty-state">
+            <p>En este momento no hay ferias programadas. Consulte nuevamente más adelante.</p>
+        </div>
+    </section>
+</main>
+
+<!-- Footer global -->
+<footer class="main-footer">
+    <div class="footer-content">
+        <p>&copy; 2026 <strong>Organic Food</strong>. Todos los derechos reservados</p>
+        <p>Desarrollado por <strong>Federico Bitsch</strong> | DARKOR TECH Solutions</p>
+    </div>
+</footer>
+
+</body>
+</html>

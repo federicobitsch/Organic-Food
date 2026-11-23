@@ -1,79 +1,219 @@
-/* Dashboard General */
-body {
-    background-color: #f8f9fa;
-    color: #333;
-    padding: 20px;
-    font-family: 'Segoe UI', sans-serif;
+/* ===================================================
+   ADMIN PUBLICACIONES (ANCHO COMPLETO)
+   =================================================== */
+
+/* =========================================
+   NAVBAR ADMINISTRADOR
+========================================= */
+.admin-navbar {
+    background-color: #1a4030;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-md);
 }
 
-
-/* Tabla Profesional */
-.table-wrapper {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
-}
-
-th {
-    background-color: #2e8b57;
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     color: white;
-    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.admin-logo {
+    height: 35px;
+
+}
+
+.admin-nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.admin-nav-links a {
+    text-decoration: none;
+    color: #e9ecef;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.admin-nav-links a:hover {
+    color: #9eff58;
+}
+
+.btn-logout-admin {
+    border: 1px solid #ff4d4d;
+    color: #ff4d4d !important;
+    padding: 6px 16px;
+    border-radius: 20px;
+}
+
+.btn-logout-admin:hover {
+    background-color: #ff4d4d;
+    color: white !important;
+}
+
+/* Contenedor fluido para aprovechar todo el ancho del monitor */
+.admin-container-fluid {
+    width: 95%;
+    max-width: 1600px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.admin-header {
+    margin-bottom: 30px;
     text-align: left;
 }
 
-td {
-    padding: 12px 15px;
-    border-bottom: 1px solid #eee;
+.admin-header h1 {
+    color: #1b4332;
+    font-size: 2rem;
+    margin-bottom: 8px;
+    background: transparent;
+    padding: 0;
+    text-align: left;
 }
 
-/* Estado de la fila (Soft Delete) */
+.admin-header p {
+    color: #6c757d;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+/* =========================
+   TABLA FULL-WIDTH
+========================= */
+.table-wrapper-full {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    overflow-x: auto;
+    border-top: 5px solid #1b4332;
+}
+
+.full-width-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.full-width-table th {
+    background-color: #f8fcf9;
+    color: #1b4332;
+    padding: 15px 20px;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid #c3e6cb;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.full-width-table td {
+    padding: 16px 20px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e9ecef;
+    color: #495057;
+    font-size: 0.95rem;
+}
+
+.full-width-table tbody tr:hover {
+    background-color: #f1f4f2;
+}
+
+/* =========================
+   DETALLES DE CELDAS
+========================= */
+.td-id {
+    font-weight: 600;
+    color: #adb5bd;
+}
+
+.td-bold {
+    font-weight: 700;
+    color: #212529;
+}
+
+/* Truncar descripciones largas para no romper la tabla en monitores chicos */
+.td-truncate {
+    max-width: 350px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================
+   ESTADOS Y BADGES
+========================= */
 .fila-eliminada {
-    opacity: 0.6;
-    background-color: #fdf2f2;
+    background-color: #fdf2f2 !important;
 }
 
-/* Badges de Estado */
+.fila-eliminada td {
+    color: #8c98a4;
+}
+
 .badge {
-    padding: 5px 10px;
+    padding: 6px 14px;
     border-radius: 20px;
-    font-size: 0.85em;
-    font-weight: bold;
-}
-.DISPONIBLE { background: #d4edda; color: #155724; }
-.ELIMINADA { background: #f8d7da; color: #721c24; }
-
-/* Botones */
-.btn-editar, .btn-eliminar {
-    padding: 6px 12px;
-    text-decoration: none;
-    border-radius: 4px;
-    font-weight: bold;
+    font-size: 0.8rem;
+    font-weight: 700;
     display: inline-block;
-    cursor: pointer;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.badge-disponible { background-color: #d4edda; color: #155724; }
+.badge-inactivo { background-color: #f8d7da; color: #721c24; }
+.badge-pendiente { background-color: #fff3cd; color: #856404; }
+
+/* =========================
+   BOTONES DE ACCIÓN
+========================= */
+.td-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-action {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
     border: none;
+    cursor: pointer;
 }
 
-.btn-editar {
-    background-color: #ffc107;
-    color: #000;
-    margin-right: 5px;
+.btn-edit {
+    background-color: #f1f4f2;
+    color: #1b4332;
+    border: 1px solid #c3e6cb;
 }
 
-.btn-eliminar {
+.btn-edit:hover {
+    background-color: #c3e6cb;
+}
+
+.btn-delete {
+    background-color: #fff5f5;
+    color: #dc3545;
+    border: 1px solid #f5c6cb;
+}
+
+.btn-delete:hover {
     background-color: #dc3545;
-    color: white;
+    color: #ffffff;
 }
 
-.img-mini {
-    width: 80px;
-    height: 50px;
-    object-fit: cover;
-    border-radius: 4px;
-}
+.text-center { text-align: center !important; }
+.empty-state-row { text-align: center; padding: 40px !important; color: #6c757d; }

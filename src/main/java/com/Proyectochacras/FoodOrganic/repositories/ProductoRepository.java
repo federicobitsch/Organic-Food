@@ -6,7 +6,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 
-//Filtrar la categoria del producto , por ejemplo PRECIO , Cantidad que tiene en Stock .
+import java.util.List;
+
 @Repository
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
+
+    List<Producto> findByChacraIdAndActivoTrue(Long chacraId);
 }
