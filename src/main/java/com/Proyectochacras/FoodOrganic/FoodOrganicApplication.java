@@ -39,6 +39,9 @@ public class FoodOrganicApplication implements CommandLineRunner {
 		// ==========================================================
 		// 1. ADMINISTRADOR DEL SISTEMA (usuarios + personas)
 		// ==========================================================
+		// ==========================================================
+// 1. ADMINISTRADOR DEL SISTEMA (usuarios + personas + productor base)
+// ==========================================================
 		Usuario admin = usuarioRepository.findByEmail("admin@admin.com").orElse(null);
 		if (admin == null) {
 			try {
@@ -58,13 +61,20 @@ public class FoodOrganicApplication implements CommandLineRunner {
 				personaAdmin.setTelefono("2964000000");
 				admin.setPersona(personaAdmin);
 
+				// Creamos su perfil base para que productor_id nunca quede NULL en MySQL
+				Productor productorAdmin = new Productor();
+				productorAdmin.setDireccion("Río Grande, Tierra del Fuego (Administración)");
+				productorAdmin.setDescripcion("Perfil institucional de administración del sistema.");
+				productorAdmin.setUsuario(admin);
+				admin.setProductor(productorAdmin);
+
 				usuarioService.saveUsuario(admin);
-				admin = usuarioRepository.findByEmail("admin@admin.com").orElse(null);
-				System.out.println("****** 1. ADMINISTRADOR Y PERSONA CREADOS ******");
+				System.out.println("****** 1. ADMINISTRADOR, PERSONA Y PRODUCTOR BASE CREADOS ******");
 			} catch (Exception e) {
 				System.out.println("Error al crear administrador: " + e.getMessage());
 			}
 		}
+
 
 		// ==========================================================
 		// 2. PRODUCTOR, PERSONA, CHACRA Y PRODUCTOS

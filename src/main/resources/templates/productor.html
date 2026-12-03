@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/admin-dashboard.css">
     <link rel="shortcut icon" href="/imagenes/logo-website.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/responsive-global.css">
+
 </head>
 <body class="admin-body">
 
@@ -29,6 +31,47 @@
         <h1>Catálogo de Productos</h1>
         <p>Administre el inventario y los precios de los productos que ofrece en su chacra.</p>
     </div>
+
+    <div th:if="${mensajeExito}"
+         style="background-color: #d4edda; color: #155724; padding: 15px 20px; border-radius: 10px; margin-bottom: 20px; border: 2px solid #c3e6cb; font-size: 1.05rem;">
+        ✅ <strong th:text="${mensajeExito}"></strong>
+    </div>
+
+
+    <section class="chacra-contexto"
+             th:if="${miChacra != null}">
+
+        <div class="chacra-contexto-info">
+
+        <span class="chacra-contexto-label">
+            ESTABLECIMIENTO QUE ESTÁS ADMINISTRANDO
+        </span>
+
+            <h2 th:text="${miChacra.nombre}">
+                Nombre de la Chacra
+            </h2>
+
+            <p>
+                <strong>Ubicación:</strong>
+                <span th:text="${miChacra.ubicacion}">
+                Río Grande, Tierra del Fuego
+            </span>
+            </p>
+
+        </div>
+
+        <div class="chacra-contexto-acciones">
+
+            <a th:href="@{/chacra/{id}(id=${miChacra.id})}"
+               class="btn-ver-chacra">
+
+                Ver mi publicación
+
+            </a>
+
+        </div>
+
+    </section>
 
     <div class="admin-grid-layout">
 

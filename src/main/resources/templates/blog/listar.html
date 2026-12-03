@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" th:href="@{/css/blog.css}">
     <link rel="shortcut icon" href="/imagenes/logo-website.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/responsive-global.css">
 
 </head>
 <body>
@@ -41,7 +42,7 @@
 </header>
 
 <main class="blog-container">
-    <h2 class="section-title">Últimas Publicaciones Saludables</h2>
+    <h2 class="section-title">Últimas Publicaciones</h2>
 
     <div th:if="${blogs.isEmpty()}" class="no-content">
         <p>No hay artículos disponibles en este momento.</p>

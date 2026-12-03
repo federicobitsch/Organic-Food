@@ -14,147 +14,108 @@ body {
 }
 
 /* ==================================================
-   HEADER PRINCIPAL - ORGANIC FOOD 2026
+   HEADER PRINCIPAL - ORGANIC FOOD
    ================================================== */
-
 header.index-header {
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: 35px 24px;
-
-    background-color: #1b4332;
+    padding: 36px 24px;
+    background: linear-gradient(135deg, #163829 0%, #1b4332 65%, #235740 100%);
     color: #ffffff;
-
     box-sizing: border-box;
     border-bottom: 4px solid #2e8b57;
 }
 
-/* CONTENEDOR DEL ENCABEZADO */
-
 .index-header .header-content {
-    max-width: 1200px;
+    max-width: 1160px;
     width: 100%;
-
     margin: 0 auto;
-
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 28px;
-
     box-sizing: border-box;
 }
 
-/* CONTENEDOR DEL LOGO */
-
+/* Medallón circular limpio para integrar el logo */
 .index-header .logo {
     display: flex;
     align-items: center;
     justify-content: center;
-
-    width: 125px;
-    height: 125px;
+    width: 116px;
+    height: 116px;
     flex-shrink: 0;
-
     padding: 10px;
-
     background-color: #ffffff;
-    border: 1px solid #dce8df;
-    border-radius: 18px;
-
+    border: 3px solid #b7e4c7;
+    border-radius: 50%;
     box-sizing: border-box;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
 }
-
-/* LOGO PRINCIPAL */
 
 .index-header .logo img {
     display: block;
-
     width: 100%;
     height: 100%;
     max-width: 100%;
-
     padding: 0;
     object-fit: contain;
-
+    border-radius: 50%;
     mix-blend-mode: normal;
 }
-
-/* CONTENEDOR DE TEXTO */
 
 .index-header .header-text {
     min-width: 0;
     text-align: left;
 }
 
-/* TÍTULO PRINCIPAL */
-
 .index-header h1 {
-    margin: 0 0 12px;
+    margin: 0 0 8px;
     padding: 0;
-
     background: transparent;
     border: none;
-
     color: #ffffff;
-
-    font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+    font-size: clamp(1.85rem, 3.2vw, 2.65rem);
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.5px;
-
+    line-height: 1.18;
     text-align: left;
     overflow-wrap: break-word;
 }
 
-/* DESCRIPCIÓN */
-
 .index-header .header-text p {
     margin: 0 0 12px;
-
     color: #e2f0e6;
-    font-size: 1.15rem;
-    font-weight: 400;
-    line-height: 1.6;
+    font-size: 1.1rem;
+    line-height: 1.5;
     text-align: left;
 }
 
-/* UBICACIÓN */
-
 .index-header .header-location {
     display: inline-block;
-
-    padding: 6px 12px;
-
-    background-color: rgba(255, 255, 255, 0.10);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 6px;
-
-    color: #d8efdf;
-    font-size: 0.9rem;
-    font-weight: 500;
+    padding: 5px 12px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(183, 228, 199, 0.45);
+    border-radius: 999px;
+    color: #b7e4c7;
+    font-size: 0.88rem;
+    font-weight: 600;
 }
 
-/* ==================================================
-   RESPONSIVE - CELULARES
-   ================================================== */
-
 @media (max-width: 650px) {
-
     header.index-header {
-        padding: 28px 20px;
+        padding: 26px 18px;
     }
 
     .index-header .header-content {
         flex-direction: column;
-        gap: 20px;
+        justify-content: center;
+        gap: 16px;
     }
 
     .index-header .logo {
-        width: 105px;
-        height: 105px;
-        border-radius: 14px;
+        width: 96px;
+        height: 96px;
     }
 
     .index-header .header-text {
@@ -162,17 +123,12 @@ header.index-header {
         text-align: center;
     }
 
-    .index-header h1 {
-        font-size: 1.9rem;
-        text-align: center;
-    }
-
+    .index-header h1,
     .index-header .header-text p {
-        font-size: 1rem;
         text-align: center;
     }
-
 }
+
 
 .btn-login {
     background-color: #2e8b57;

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar mi Chacra - Organic Food</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/admin-dashboard.css">
+    <link rel="shortcut icon" href="/imagenes/logo-website.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/responsive-global.css">
+
+</head>
+<body class="admin-body">
+
+<nav class="admin-navbar">
+    <div class="admin-brand">
+        <img src="/imagenes/logo-website.png" alt="Logo" class="admin-logo">
+        <span>Portal del Productor</span>
+    </div>
+    <div class="admin-nav-links">
+        <a th:href="@{/mi-chacra/editar}" style="color: #9eff58; font-weight: bold;">Mi Chacra</a>
+        <a th:href="@{/productor/productos}">Inventario</a>
+        <a th:href="@{/contactoSoporte}">Soporte</a>
+        <a th:href="@{/publicaciones}">Publicaciones</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" class="btn-logout-admin" style="cursor:pointer;">Cerrar Sesión</button>
+        </form>
+    </div>
+</nav>
+
+<main class="admin-container" style="max-width: 780px; margin: 30px auto;">
+    <div class="admin-header">
+        <h1>Editar Datos de mi Chacra</h1>
+        <p style="font-size: 1.05rem;">Modificá la información pública de <strong th:text="${chacra.nombre}">tu chacra</strong>. Los cambios se verán al instante en el catálogo.</p>
+    </div>
+
+    <section class="admin-form-section">
+        <form id="formEditarChacra" th:action="@{/mi-chacra/actualizar}" method="post" class="admin-form" onsubmit="return validarFormularioEdicion()">
+
+            <div class="form-group">
+                <label for="nombre" style="font-size: 1rem;">Nombre de la Chacra</label>
+                <input type="text" id="nombre" name="nombre" th:value="${chacra.nombre}" class="form-control" style="font-size: 1rem; padding: 10px;" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ubicacion" style="font-size: 1rem;">Dirección o Ubicación (para Google Maps)</label>
+                <input type="text" id="ubicacion" name="ubicacion" th:value="${chacra.ubicacion}" class="form-control" style="font-size: 1rem; padding: 10px;" placeholder="Ej: Thorne 299" required>
+            </div>
+
+            <div class="form-group">
+                <label for="telefono" style="font-size: 1rem;">Teléfono de Contacto (WhatsApp)</label>
+                <input type="text" id="telefono" name="telefono" th:value="${chacra.telefono}" class="form-control" style="font-size: 1rem; padding: 10px;" placeholder="Ej: 2964123456" required>
+            </div>
+
+            <div class="form-group">
+                <label for="estadoChacra" style="font-size: 1rem;">Estado actual de atención</label>
+                <select id="estadoChacra" name="estadoChacra" class="form-control" style="font-size: 1rem; padding: 10px;">
+                    <option value="DISPONIBLE" th:selected="${chacra.estadoChacra != null && chacra.estadoChacra.name() == 'DISPONIBLE'}">
+                        DISPONIBLE (Abierto / Con productos)
+                    </option>
+                    <option value="INACTIVO" th:selected="${chacra.estadoChacra != null && chacra.estadoChacra.name() == 'INACTIVO'}">
+                        INACTIVO (Pausado temporalmente)
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="descripcion" style="font-size: 1rem;">Descripción de tu establecimiento</label>
+                <textarea id="descripcion" name="descripcion" rows="4" class="form-control" style="font-size: 1rem; padding: 10px;" th:text="${chacra.descripcion}" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="nuevaFoto" style="font-size: 1rem;">Foto Principal del Establecimiento</label>
+
+                <div style="margin: 10px 0;">
+                    <img id="previewFotoActual"
+                         th:src="${chacra.imagenPrincipal != null && !#strings.isEmpty(chacra.imagenPrincipal) ? chacra.imagenPrincipal : '/imagenes/index-organic.jpg'}"
+                         alt="Foto actual de la chacra"
+                         style="width: 100%; max-height: 240px; object-fit: cover; border-radius: 10px; border: 2px solid #c8e6c9;">
+                </div>
+
+                <input type="file" id="nuevaFoto" accept="image/jpeg,image/png,image/webp" class="form-control" onchange="procesarNuevaFoto(event)">
+                <input type="hidden" id="imagenBase64" name="imagenBase64">
+                <small style="color: #555; display: block; margin-top: 6px; font-size: 0.9rem;">
+                    Si no elegís una foto nueva, se mantiene la imagen que ves arriba.
+                </small>
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-top: 25px; flex-wrap: wrap;">
+                <button type="submit" id="btnGuardarEdicion" class="btn-admin" style="flex: 2; font-size: 1.05rem; padding: 12px;">
+                     Guardar Cambios
+                </button>
+                <a th:href="@{/productor/productos}" style="flex: 1; text-align: center; background: #e0e0e0; color: #333; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 1rem;">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer class="main-footer">
+    <div class="footer-content">
+        <p>&copy; 2026 <strong>Organic Food</strong>. Todos los derechos reservados</p>
+        <p>Desarrollado por <strong>Federico Bitsch</strong> | DARKOR TECH Solutions</p>
+    </div>
+</footer>
+
+<script>
+    function procesarNuevaFoto(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const tiposPermitidos = ['image/jpeg', 'image/png', 'image/webp'];
+        if (!tiposPermitidos.includes(file.type)) {
+            alert("Formato no válido. Seleccioná una imagen JPG, PNG o WebP.");
+            event.target.value = "";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("La imagen es muy pesada. No puede superar los 5 MB.");
+            event.target.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            document.getElementById('imagenBase64').value = reader.result;
+            document.getElementById('previewFotoActual').src = reader.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function validarFormularioEdicion() {
+        const nombre = document.getElementById('nombre').value.trim();
+        const ubicacion = document.getElementById('ubicacion').value.trim();
+        const telefono = document.getElementById('telefono').value.replace(/[\s\-()]/g, '');
+        const descripcion = document.getElementById('descripcion').value.trim();
+
+        if (nombre.length < 3) {
+            alert("El nombre de la chacra debe tener al menos 3 caracteres.");
+            return false;
+        }
+        if (ubicacion.length < 4) {
+            alert("Ingresá una dirección válida para que los vecinos puedan ubicarte en el mapa.");
+            return false;
+        }
+        if (!/^\+?[0-9]{7,15}$/.test(telefono)) {
+            alert("Ingresá un número de teléfono válido (solo números, ej: 2964123456).");
+            return false;
+        }
+        if (descripcion.length < 10) {
+            alert("La descripción debe tener al menos 10 caracteres.");
+            return false;
+        }
+
+        const btn = document.getElementById('btnGuardarEdicion');
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = "Guardando...";
+        }
+        return true;
+    }
+</script>
+
+</body>
+</html>

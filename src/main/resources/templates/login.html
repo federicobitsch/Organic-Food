@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.w3.org/1999/xhtml">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,28 +21,33 @@
 
     <form th:action="@{/login}" method="post">
         <label for="correo">Correo:</label>
-        <input type="email" id="correo" name="username" required placeholder="Introduce tu correo" />
+        <input type="email" id="correo" name="username" required placeholder="Introduce tu correo">
 
         <label for="contrasena">Contraseña:</label>
+        <div class="pwd-field-box">
+            <input type="password"
+                   id="contrasena"
+                   name="password"
+                   required
+                   placeholder="Introduce tu contraseña"
+                   class="pwd-field-input">
 
-        <div style="position: relative; width: 100%;">
-            <input type="password" id="contrasena" name="password" required placeholder="Introduce tu contraseña" style="width: 100%; box-sizing: border-box; padding-right: 40px; margin-bottom: 0;" />
-
-            <span onclick="togglePassword()" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #777; display: flex; align-items: center;">
+            <button type="button"
+                    class="pwd-field-btn"
+                    onclick="togglePassword()"
+                    aria-label="Mostrar u ocultar contraseña">
                 <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                     <circle cx="12" cy="12" r="3"></circle>
                 </svg>
-            </span>
+            </button>
         </div>
-
-        <div style="margin-top: 20px;"></div>
 
         <button type="submit">Iniciar sesión</button>
 
         <div class="link-container">
-            <a href="register">¿No tienes cuenta? Registrarse aqui.</a>
-            <a href="contactoSoporte">¿Necesitas ayuda? Ir a Contacto-Soporte</a>
+            <a href="/register">¿No tienes cuenta? Registrarse aqui.</a>
+            <a href="/contactoSoporte">¿Necesitas ayuda? Ir a Contacto-Soporte</a>
         </div>
     </form>
 </div>
@@ -51,10 +56,10 @@
     function togglePassword() {
         const input = document.getElementById('contrasena');
         const icon = document.getElementById('eyeIcon');
+        if (!input || !icon) return;
 
         if (input.type === 'password') {
             input.type = 'text';
-            // Cambia a un tono verde al activarse para darle feedback visual profesional
             icon.style.stroke = '#2e7d32';
         } else {
             input.type = 'password';

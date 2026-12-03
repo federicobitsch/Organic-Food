@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/chacra.css">
     <link rel="shortcut icon" href="/imagenes/logo-website.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/responsive-global.css">
+
 </head>
 <body>
 
@@ -25,10 +27,24 @@
         <span id="nav-username" th:text="${usuario.nombreUsuario}">Usuario</span>
     </div>
 
+    <div class="nav-search-box">
+        <input type="text"
+               id="buscadorChacras"
+               placeholder="Buscar chacra o producto..."
+               oninput="filtrarPublicaciones()">
+        <button type="button"
+                id="btnLimpiarBusqueda"
+                onclick="limpiarBusqueda()"
+                title="Limpiar búsqueda"
+                style="display: none;">
+            ✕
+        </button>
+    </div>
+
     <div class="nav-links">
         <a th:href="@{/index}">Inicio</a>
         <a th:href="@{/contactoSoporte}">Soporte</a>
-        <a th:href="@{/productosOrganicos}">Productos Organicos </a>
+        <a th:href="@{/productosOrganicos}">Productos Organicos</a>
         <a th:href="@{/blog}">Blog</a>
 
         <a th:href="@{/login}" sec:authorize="!isAuthenticated()" class="btn-login">Iniciar sesión</a>
@@ -78,23 +94,15 @@
                 <input type="text" id="telefono" name="telefono" placeholder="Ej: +54 9 2964 123456" required>
             </div>
 
-
             <div class="input-group">
                 <label for="imagenPrincipalFile">
                     Foto o Logo de la Chacra:
                 </label>
 
-                <div class="image-preview-container"
-                     style="margin-bottom: 10px;">
-
+                <div class="image-preview-container" style="margin-bottom: 10px;">
                     <img id="chacra-preview"
                          alt="Vista previa de la chacra"
-                         style="width: 120px;
-                    height: 120px;
-                    object-fit: cover;
-                    border-radius: 8px;
-                    border: 1px solid #ccc;
-                    display: none;">
+                         style="width: 120px; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid #ccc; display: none;">
                 </div>
 
                 <input type="file"
@@ -107,7 +115,6 @@
                        id="imagenPrincipal"
                        name="imagenPrincipal">
             </div>
-
 
             <div class="input-group">
                 <label for="estadoChacra">Disponibilidad</label>

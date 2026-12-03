@@ -24,15 +24,20 @@ public class ProductorProductoController {
 
     @GetMapping
     public String gestionarProductos(Model model, Principal principal) {
+        if (principal == null) {
+            return "redirect:/login";
+        }
+
         Usuario usuario = usuarioService.buscarPorEmail(principal.getName());
 
-        // Validar que el usuario tenga perfil de productor y una chacra registrada
-        if (usuario.getProductor() == null || usuario.getProductor().getChacras().isEmpty()) {
+        if (usuario.getProductor() == null || usuario.getProductor().getChacras() == null || usuario.getProductor().getChacras().isEmpty()) {
             return "redirect:/publicaciones";
         }
 
         Chacra miChacra = usuario.getProductor().getChacras().get(0);
 
+        model.addAttribute("chacra", miChacra);
+        model.addAttribute("miChacra", miChacra);
         model.addAttribute("productos", productoService.listarProductosActivosPorChacra(miChacra.getId()));
         model.addAttribute("nuevoProducto", new Producto());
 
@@ -41,6 +46,10 @@ public class ProductorProductoController {
 
     @PostMapping("/guardar")
     public String guardarProducto(@ModelAttribute Producto producto, Principal principal) {
+        if (principal == null) {
+            return "redirect:/login";
+        }
+
         Usuario usuario = usuarioService.buscarPorEmail(principal.getName());
         Chacra miChacra = usuario.getProductor().getChacras().get(0);
 
@@ -51,6 +60,10 @@ public class ProductorProductoController {
 
     @GetMapping("/eliminar/{id}")
     public String eliminarProducto(@PathVariable Long id, Principal principal) {
+        if (principal == null) {
+            return "redirect:/login";
+        }
+
         productoService.eliminarProducto(id, principal.getName());
         return "redirect:/productor/productos";
     }

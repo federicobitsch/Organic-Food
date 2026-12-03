@@ -336,3 +336,112 @@
     background-color: #dc2626;
     color: white;
 }
+
+
+.admin-body .chacra-contexto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 24px;
+
+    width: 100%;
+    margin: 25px 0 32px;
+    padding: 25px 30px;
+
+    background-color: #eef7f2;
+    border: 1px solid #d7e7dc;
+    border-left: 5px solid #2e8b57;
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+.admin-body .chacra-contexto-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-body .chacra-contexto-label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #2e8b57;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.admin-body .chacra-contexto h2 {
+    margin: 0 0 8px;
+
+    color: #1b4332;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.25;
+
+    overflow-wrap: anywhere;
+}
+
+.admin-body .chacra-contexto p {
+    margin: 0;
+
+    color: #334155;
+    font-size: 0.95rem;
+    text-align: left;
+}
+
+.admin-body .chacra-contexto p strong {
+    color: #1b4332;
+}
+
+.admin-body .btn-ver-chacra {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 12px 20px;
+
+    background-color: #1b4332;
+    border: 1px solid #1b4332;
+    border-radius: 8px;
+
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+}
+
+.admin-body .btn-ver-chacra:hover {
+    background-color: #143326;
+    color: #ffffff;
+}
+
+.admin-body .btn-ver-chacra:focus-visible {
+    outline: 3px solid #4CAF50;
+    outline-offset: 3px;
+}
+
+/* CELULARES */
+
+@media (max-width: 768px) {
+
+    .admin-body .chacra-contexto {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 22px;
+    }
+
+    .admin-body .chacra-contexto h2 {
+        font-size: 1.45rem;
+    }
+
+    .admin-body .btn-ver-chacra {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

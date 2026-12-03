@@ -18,6 +18,7 @@
 
     <!-- ESTILOS EXCLUSIVOS DEL BLOG -->
     <link rel="stylesheet" th:href="@{/css/detalle.css}">
+    <link rel="stylesheet" href="/css/responsive-global.css">
 
     <!-- FAVICON -->
     <link rel="shortcut icon"
@@ -117,17 +118,6 @@
 
         </a>
 
-
-        <!-- USUARIO AUTENTICADO -->
-
-        <a th:href="@{/perfil}"
-           sec:authorize="isAuthenticated()">
-
-            Mi perfil
-
-        </a>
-
-
         <!-- PANEL ADMINISTRADOR -->
 
         <a th:href="@{/admin/dashboard}"
@@ -135,27 +125,14 @@
            th:if="${usuario != null
                    and usuario.role.name() == 'ADMINISTRADOR'}"
            class="admin-link">
-
             Panel Admin
-
         </a>
-
 
         <!-- CERRAR SESIÓN -->
 
-        <form th:action="@{/logout}"
-              method="post"
-              sec:authorize="isAuthenticated()">
-
-            <button type="submit"
-                    class="btn-logout-nav">
-
-                Cerrar sesión
-
-            </button>
-
+        <form th:action="@{/logout}" method="post" th:if="${usuario != null}" style="display:inline;">
+            <button type="submit" class="btn-logout-nav">Cerrar Sesión</button>
         </form>
-
     </div>
 
 </nav>
@@ -606,11 +583,28 @@
 <!-- FIN MAIN-CONTENT -->
 
 
+<!-- ========================================= -->
+<!-- FOOTER ORIGINAL ORGANIC FOOD -->
+<!-- ========================================= -->
+
 <footer class="main-footer">
+
     <div class="footer-content">
-        <p>&copy; 2026 <strong>Organic Food</strong>. Todos los derechos reservados</p>
-        <p>Desarrollado por <strong>Federico Bitsch</strong> | DARKOR TECH Solutions</p>
+
+        <p>
+            &copy; 2026
+            <strong>Organic Food</strong>.
+            Todos los derechos reservados
+        </p>
+
+        <p>
+            Desarrollado por
+            <strong>Federico Bitsch</strong>
+            | DARKOR TECH Solutions
+        </p>
+
     </div>
+
 </footer>
 
 </body>

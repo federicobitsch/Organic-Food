@@ -9,9 +9,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
-import java.util.Collections;
 
-import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -23,29 +22,28 @@ public class ChacraService {
     @Autowired
     private ProductorRepository productorRepository;
 
-
     @Autowired
     private UsuarioRepository usuarioRepository;
 
     @Autowired
     private HistorialAuditoriaService auditoriaService;
 
+    @Autowired
+    private AuditoriaChacraRepository auditoriaChacraRepository;
+
     public void pausarChacra(Long idChacra, String emailAdmin) {
-        // Buscamos la chacra
         Chacra chacra = chacraRepository.findById(idChacra).orElse(null);
 
         if (chacra != null) {
-            // Cambiamos el estado a INACTIVO
             chacra.setEstadoChacra(EstadoChacra.INACTIVO);
             chacraRepository.save(chacra);
 
-            // 2. REGISTRAMOS EL MOVIMIENTO EN EL HISTORIAL (LA MAGIA)
             auditoriaService.registrarAccion(
-                    "MODIFICACION", // El tipo de acción (saldrá en el badge)
-                    "El administrador pausó la publicación de la chacra: " + chacra.getNombre(), // El detalle
-                    "Chacra", // El módulo afectado
-                    chacra.getId(), // ID del registro afectado
-                    emailAdmin // Quién apretó el botón
+                    "MODIFICACION",
+                    "El administrador pausó la publicación de la chacra: " + chacra.getNombre(),
+                    "Chacra",
+                    chacra.getId(),
+                    emailAdmin
             );
         }
     }
@@ -57,18 +55,15 @@ public class ChacraService {
         Usuario usuario = usuarioRepository.findByEmail(email)
                 .orElseThrow(() -> new Exception("Usuario no encontrado"));
 
-        // 2. Verificamos si ya tiene perfil de productor
-        Productor productor = usuario.getProductor();
-
+        // 2. Verificamos DNI completo
         Persona persona = usuario.getPersona();
-
-    // Verificamos si su DNI sigue siendo el temporal o está vacío
         if (persona == null || persona.getDni().startsWith("PENDIENTE") || persona.getDni().isEmpty()) {
             throw new RuntimeException("Debes completar tu DNI y tus datos personales en la sección 'Mi Perfil' antes de registrar una chacra.");
         }
-        // 3. Si todavía no es productor, creamos su perfil
-        if (productor == null) {
 
+        // 3. Verificamos si ya tiene perfil de productor; si no, lo creamos
+        Productor productor = usuario.getProductor();
+        if (productor == null) {
             productor = new Productor();
             productor.setDireccion(chacra.getUbicacion());
 
@@ -84,9 +79,7 @@ public class ChacraService {
             usuario.setRole(Rol.PRODUCTOR);
             usuarioRepository.save(usuario);
 
-            // =========================================================================
-            // ACTUALIZAR SESIÓN ACTIVA DE SPRING SECURITY (Elimina el Error 403 al instante)
-            // =========================================================================
+            // Actualizar sesión activa de Spring Security (Evita Error 403 al instante)
             Authentication authActual = SecurityContextHolder.getContext().getAuthentication();
             if (authActual != null) {
                 SimpleGrantedAuthority nuevoRol = new SimpleGrantedAuthority("ROLE_PRODUCTOR");
@@ -98,6 +91,19 @@ public class ChacraService {
                 SecurityContextHolder.getContext().setAuthentication(nuevaAuth);
             }
         }
+
+        // =========================================================================
+        // VALIDACIONES DE UNICIDAD (SIEMPRE SE EJECUTAN, EXISTA O NO EL PRODUCTOR)
+        // =========================================================================
+        if (productor.getChacras() != null && !productor.getChacras().isEmpty()) {
+            throw new RuntimeException("Ya tenés una chacra publicada ('" + productor.getChacras().get(0).getNombre() + "'). Podés editar sus datos desde 'Panel de Productor -> Mi Chacra'.");
+        }
+
+        String nombreLimpio = chacra.getNombre().trim().replaceAll("\\s+", " ");
+        if (chacraRepository.existsByNombreIgnoreCase(nombreLimpio)) {
+            throw new RuntimeException("Ya existe una chacra registrada con el nombre '" + nombreLimpio + "'.");
+        }
+        chacra.setNombre(nombreLimpio);
 
         // 4. Asociamos la chacra al productor
         chacra.setProductor(productor);
@@ -132,7 +138,9 @@ public class ChacraService {
                     chacra.setUbicacion(nuevaData.getUbicacion());
                     chacra.setEstadoChacra(nuevaData.getEstadoChacra());
                     chacra.setTelefono(nuevaData.getTelefono());
-                    chacra.setImagenPrincipal(nuevaData.getImagenPrincipal());
+                    if (nuevaData.getImagenPrincipal() != null && !nuevaData.getImagenPrincipal().isBlank()) {
+                        chacra.setImagenPrincipal(nuevaData.getImagenPrincipal());
+                    }
                     return chacraRepository.save(chacra);
                 })
                 .orElse(null);
@@ -148,9 +156,6 @@ public class ChacraService {
                 .orElse(false);
     }
 
-    @Autowired
-    private AuditoriaChacraRepository auditoriaChacraRepository;
-
     public void modificarChacraConAuditoria(Long id, Chacra chacraForm, String usuarioEmail) {
         Chacra chacraActual = chacraRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Chacra no encontrada"));
@@ -159,31 +164,31 @@ public class ChacraService {
         String estadoNuevo = chacraForm.getEstadoChacra() != null ? chacraForm.getEstadoChacra().name() : estadoAnterior;
 
         String nombreAnterior = chacraActual.getNombre();
-        String nombreNuevo = chacraForm.getNombre();
-
-        boolean huboCambios = !nombreAnterior.equals(nombreNuevo) || !estadoAnterior.equals(estadoNuevo);
+        String nombreNuevo = chacraForm.getNombre().trim();
 
         // Actualizamos los datos
-        chacraActual.setNombre(chacraForm.getNombre());
+        chacraActual.setNombre(nombreNuevo);
         chacraActual.setDescripcion(chacraForm.getDescripcion());
         chacraActual.setUbicacion(chacraForm.getUbicacion());
         chacraActual.setEstadoChacra(chacraForm.getEstadoChacra());
         chacraActual.setTelefono(chacraForm.getTelefono());
-        chacraActual.setImagenPrincipal(chacraForm.getImagenPrincipal());
+
+        // Protegemos la imagen: solo se pisa si el usuario seleccionó una nueva foto
+        if (chacraForm.getImagenPrincipal() != null && !chacraForm.getImagenPrincipal().isBlank()) {
+            chacraActual.setImagenPrincipal(chacraForm.getImagenPrincipal());
+        }
 
         chacraRepository.save(chacraActual);
 
-        // Si hubo cambios, los guardamos en la auditoría para que aparezcan en la tabla HTML
-        if (huboCambios) {
-            String detalle = "Se modificó la chacra '" + nombreAnterior + "'. Título: [" + nombreAnterior + " ➔ " + nombreNuevo + "], Estado: [" + estadoAnterior + " ➔ " + estadoNuevo + "]";
+        // Registramos en la auditoría cualquier actualización realizada
+        String detalle = "Se modificó la chacra '" + nombreAnterior + "'. Título: [" + nombreAnterior + " ➔ " + nombreNuevo + "], Estado: [" + estadoAnterior + " ➔ " + estadoNuevo + "], Ubicación: " + chacraForm.getUbicacion();
 
-            auditoriaService.registrarAccion(
-                    "MODIFICACION",
-                    detalle,
-                    "Chacra",
-                    chacraActual.getId(),
-                    usuarioEmail
-            );
-        }
+        auditoriaService.registrarAccion(
+                "MODIFICACION",
+                detalle,
+                "Chacra",
+                chacraActual.getId(),
+                usuarioEmail
+        );
     }
 }

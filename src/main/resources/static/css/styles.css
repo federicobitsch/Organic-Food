@@ -14,6 +14,23 @@ h1 {
     text-align: center;
 }
 
+ .btn-productor {
+     background-color: var(--dorado-admin, #f4c430) !important;
+     color: var(--verde-oscuro, #1b4332) !important;
+     padding: 6px 14px;
+     border-radius: 6px;
+     font-weight: bold;
+     text-decoration: none;
+     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+     transition: transform 0.2s ease, opacity 0.2s ease;
+ }
+
+ .btn-productor:hover {
+     transform: translateY(-1px);
+     opacity: 0.92;
+ }
+
+
 button {
     padding: 10px 15px;    margin: 10px;
     border: none;

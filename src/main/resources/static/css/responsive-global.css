@@ -1,0 +1,168 @@
+/* ==================================================
+   RESPONSIVE GLOBAL 100% - ORGANIC FOOD
+   Celulares, tablets, lectura clara e intuitivo
+   ================================================== */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+svg,
+iframe,
+video {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Evita que textos largos o URLs rompan el ancho en celular */
+h1, h2, h3, h4, p, a, span, div, td, th, label {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+/* Botones y enlaces fáciles de tocar (ideal celular y adultos mayores) */
+.nav-links a,
+.btn-login,
+.btn-logout-nav,
+.admin-link,
+.btn-productor,
+button[type="submit"],
+.btn-submit,
+.cta-button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Inputs cómodos en celular (16px evita zoom automático molesto en iPhone/móviles) */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+select,
+textarea {
+    font-size: 16px !important;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* ==================================================
+   TABLETS (hasta 992px)
+   ================================================== */
+@media (max-width: 992px) {
+    .nav-container {
+        padding: 12px 20px;
+        gap: 12px;
+    }
+
+    .product-section,
+    .testimonial-section,
+    .cta-section,
+    .about-us-section,
+    .social-pro-section {
+        width: 92%;
+    }
+
+    .product {
+        width: calc(50% - 12px);
+    }
+
+    .testimonial {
+        width: 100%;
+    }
+}
+
+/* ==================================================
+   CELULARES (hasta 650px)
+   ================================================== */
+@media (max-width: 650px) {
+    body {
+        font-size: 16px;
+    }
+
+    header:not(.index-header) {
+        padding: 16px 14px;
+    }
+
+    header:not(.index-header) h1 {
+        font-size: 1.65rem;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .user-info {
+        justify-content: center;
+        margin-right: 0;
+    }
+
+    .nav-search-box {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 0.95rem;
+        padding: 6px 10px;
+    }
+
+    .product-section,
+    .testimonial-section,
+    .cta-section,
+    .about-us-section,
+    .social-pro-section {
+        width: 94%;
+        margin: 28px auto;
+    }
+
+    .product {
+        width: 100%;
+    }
+
+    .products {
+        gap: 16px;
+    }
+
+    .counter-grid {
+        gap: 28px;
+    }
+
+    .counter-number {
+        font-size: 2.4rem;
+    }
+
+    /* Botón de WhatsApp más discreto para no tapar botones en celular */
+    .whatsapp-container {
+        bottom: 16px;
+        right: 16px;
+    }
+
+    .whatsapp-button {
+        width: 52px;
+        height: 52px;
+    }
+
+    .whatsapp-tooltip {
+        display: none;
+    }
+
+    .main-footer {
+        padding: 22px 14px;
+        margin-top: 32px;
+    }
+}
